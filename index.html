@@ -13,7 +13,7 @@
 <!-- Google 태그 (GA4) 끝 -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>숨결샘 — Mind &amp; Move Lab | 마음과 움직임이 머무는 자리</title>
-<meta name="description" content="아동심리학 박사수료 심리상담사 숨결샘이 직접 기획하고 그린 마음·움직임·예술 아카이브. 요가·필라테스 시퀀스북, ACT 부모교육 자료집, 색채 타로카드, 아트 만다라 컬러링북. ASAR 요가·ACT 필라테라피 온라인 자격증 과정과 야외·임산부·키즈 요가, 기업강의 문의.">
+<meta name="description" content="아동심리학 박사수료 심리상담사 숨결샘이 직접 기획하고 그린 마음·움직임·예술 아카이브. 요가·필라테스 시퀀스북, ACT 부모교육 자료집, 색채 타로카드, 아트 만다라 컬러링북, 우리 아이 놀이·양육태도 1:1 맞춤 리포트. ASAR 요가·ACT 필라테라피 온라인 자격증 과정과 야외·임산부·키즈 요가, 기업강의 문의.">
 <meta name="theme-color" content="#FBF7F0">
 <meta property="og:title" content="숨결샘 — Mind &amp; Move Lab">
 <meta property="og:description" content="마음과 움직임이 머무는 자리 · 마음·움직임·예술 아카이브">
@@ -459,6 +459,34 @@ ul{padding:0;list-style:none}
 .m-fine{font-size:10px;color:#a49a8a;line-height:1.7;margin-top:12px}
 .m-tag{display:inline-flex;align-items:center;gap:6px;font-size:10px;letter-spacing:.1em;color:var(--olive);border:1px solid rgba(108,113,87,.3);padding:4px 9px;margin-top:18px}
 
+/* ---------- 1분 무료 체크 & 08 맞춤 리포트 ---------- */
+.freecheck{
+  display:flex;align-items:center;justify-content:space-between;gap:26px;flex-wrap:wrap;
+  margin-top:34px;padding:26px 30px;background:var(--paper-2);
+  border:1px solid var(--line);border-left:3px solid var(--olive);
+  transition:background .4s var(--ease),transform .4s var(--ease),box-shadow .4s var(--ease);
+}
+.freecheck:hover{background:#fff;transform:translateY(-2px);box-shadow:var(--shadow-m)}
+.fc-copy{display:flex;flex-direction:column;gap:5px;min-width:240px;flex:1 1 380px}
+.fc-eyebrow{font-size:10px;letter-spacing:.24em;color:var(--olive);text-transform:uppercase}
+.fc-title{font-family:var(--serif);font-size:18px;font-weight:400;line-height:1.55;letter-spacing:-.03em}
+.fc-desc{font-size:12.5px;color:var(--muted);line-height:1.75}
+.fc-go{display:inline-flex;align-items:center;gap:9px;flex:none;background:var(--ink);color:var(--paper);padding:13px 22px;font-size:12.5px;letter-spacing:.03em}
+.fc-go .arw{font-size:11px;opacity:.7}
+.m-check{
+  display:block;text-align:center;border:1px solid rgba(108,113,87,.45);color:var(--olive);
+  padding:12px 16px;font-size:12.5px;letter-spacing:.01em;
+  transition:background .3s,border-color .3s,color .3s;
+}
+.m-check:hover{background:rgba(108,113,87,.08);border-color:var(--olive);color:var(--ink)}
+.m-check[hidden]{display:none}
+.m-check .arw{font-size:10px;opacity:.7;margin-left:4px}
+@media(max-width:760px){
+  .freecheck{padding:20px 18px;gap:16px;margin-top:26px}
+  .fc-title{font-size:16px}
+  .fc-go{width:100%;justify-content:center}
+}
+
 /* ---------- 토스트 ---------- */
 .toast{
   position:fixed;left:50%;bottom:34px;transform:translate(-50%,24px);z-index:200;
@@ -744,7 +772,7 @@ ul{padding:0;list-style:none}
           <a class="link-underline" href="https://www.instagram.com/mindmove_lab/" target="_blank" rel="noopener">@mindmove_lab 팔로우 ↗</a>
         </div>
         <div class="hero-meta">
-          <span>7 Collections</span><i></i><span>2 Online Courses</span><i></i><span>Digital · Object</span><i></i><span>Opening 2026.12</span>
+          <span>8 Collections</span><i></i><span>2 Online Courses</span><i></i><span>Digital · Object</span><i></i><span>Opening 2026.12</span>
         </div>
       </div>
       <div class="hero-visual">
@@ -775,20 +803,30 @@ ul{padding:0;list-style:none}
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <p class="eyebrow">Collection 01 — 07</p>
-          <h2 class="h2">일곱 가지,<br>작은 실천</h2>
+          <p class="eyebrow">Collection 01 — 08</p>
+          <h2 class="h2">여덟 가지,<br>작은 실천</h2>
         </div>
         <p class="lede">디지털 자료집부터 손에 잡히는 오브제까지.<br>오늘의 마음에 필요한 것부터 골라 담아 보세요.</p>
       </div>
 
       <div class="filters" role="tablist" aria-label="상품 카테고리">
-        <button class="chip" data-filter="all" aria-pressed="true">전체 <b>7</b></button>
+        <button class="chip" data-filter="all" aria-pressed="true">전체 <b>8</b></button>
         <button class="chip" data-filter="digital" aria-pressed="false">디지털 자료집 <b>3</b></button>
         <button class="chip" data-filter="object" aria-pressed="false">실물 굿즈 <b>3</b></button>
+        <button class="chip" data-filter="report" aria-pressed="false">1:1 맞춤 리포트 <b>1</b></button>
         <button class="chip" data-filter="sticker" aria-pressed="false">이모티콘·스티커 <b>1</b></button>
       </div>
 
       <div class="grid" id="productGrid"></div>
+
+      <a class="freecheck reveal" href="parent-check.html">
+        <span class="fc-copy">
+          <span class="fc-eyebrow">1분 무료 체크 · Self Check</span>
+          <strong class="fc-title">우리 아이 놀이 신호와 나의 양육태도, 지금 가볍게 짚어 보기</strong>
+          <span class="fc-desc">6가지 질문에 누르면 아이 행동 신호와 양육 반응 유형을 바로 알려드려요. 결과에 따라 1:1 맞춤 리포트로 이어집니다.</span>
+        </span>
+        <span class="fc-go">무료로 체크하기 <span class="arw">→</span></span>
+      </a>
 
       <p class="small" style="margin-top:34px;color:#a49a8a">표시된 가격은 오픈 특가 예시이며, 실제 판매 가격은 신청 시 확정됩니다. · 디지털 자료·자격증 과정은 <b style="font-weight:400;color:var(--ink-2)">구글폼(계좌이체)</b>, 실물 상품은 <b style="font-weight:400;color:var(--ink-2)">네이버 스마트스토어</b>에서 만나요.</p>
 
@@ -1094,6 +1132,7 @@ ul{padding:0;list-style:none}
         <ul id="mCare" class="m-care"></ul>
       </div>
       <div class="m-actions">
+        <a class="m-check" id="mCheck" href="parent-check.html" hidden>1분 무료 체크 먼저 해보기 <span class="arw">→</span></a>
         <a class="btn btn-dark" id="mBuy" href="#" role="button">구글폼으로 바로 신청 <span class="arw">→</span></a>
         <p class="m-store-note" id="mStoreNote" hidden>마음숨 스토어 · 배송비 3,000원 별도</p>
         <div class="m-channels" id="mChannels">
@@ -1446,6 +1485,52 @@ const PRODUCTS = [
         fine: '실물 컬러링북은 「마음숨 스토어」에서 구매하실 수 있어요. 배송비 3,000원 별도 · 12월 배송.'
       }
     ]
+  },
+  {
+    id: 8, no: '08', cat: 'report', catLabel: '1:1 Report', channel: 'form',
+    title: '우리 아이 놀이·양육태도 1:1 맞춤 리포트',
+    sub: '3종 자료 제출 → 숨결샘 1:1 분석 → 48시간 내 맞춤 피드백 PDF',
+    desc: '아이 놀이·행동 신호와 양육태도를 교차해 읽는 비대면 1:1 리포트',
+    img: 'assets/p8-play-report.jpg',
+    tag: '1:1 맞춤 리포트 · 비대면 PDF',
+    price: 39000, status: 'open', priceNote: '비대면 맞춤 PDF 리포트',
+    badgeText: '1:1 맞춤 리포트', channelNote: '구글폼 접수 · 48시간 내 PDF 발송',
+    mTag: '비대면 1:1 맞춤 리포트 · PDF 발송 · 후속 질의응답 1회',
+    fine: '구글폼으로 신청·계좌이체 후 접수 안내를 보내드려요. 마음숨 스토어에도 순차 등록할 예정이에요.',
+    checkUrl: 'parent-check.html',
+    items: [
+      '아이 발달·생활 사전 질문지 · 부모 양육태도 체크 설문지',
+      '아이 놀이·행동 패턴(1~3분 영상 또는 텍스트)',
+      '1:1 맞춤 피드백 리포트(PDF) · 후속 질의응답 1회'
+    ],
+    for: [
+      '떼쓰기·울음·위축·경계 시험이 반복돼 어디서부터 읽어야 할지 막막한 부모님',
+      '상담실에 가기 어려워 집에서 먼저 아이를 이해하고 반응을 바꿔 보고 싶은 분',
+      '말로 설명하기보다 아이의 놀이 장면을 함께 보고 싶은 분'
+    ],
+    point: '아이의 놀이 신호와 부모님의 양육태도 패턴을 따로 보지 않고, 두 축을 교차해 “지금 아이에게 필요한 반응”을 문장으로 정리해 드립니다.',
+    intro: '비대면 4단계로 진행합니다. ① 결제 후 접수 안내를 받으시면 ② 사전 질문지·양육태도 체크 설문지·아이 놀이·행동 패턴(1~3분 영상 또는 텍스트) 세 가지를 보내 주세요. ③ 아이 놀이 신호와 양육태도 패턴을 교차해 제가 직접 1:1로 분석합니다. ④ 자료 확인 후 48시간 내에 1:1 맞춤 피드백 리포트(PDF)를 보내드리고, 후속 질의응답 1회를 포함합니다.',
+    specRows: [
+      ['진행 방식', '비대면(온라인) · 구글폼 접수 → 자료 제출 → PDF 리포트 발송'],
+      ['STEP 1', '상품 결제 및 접수 안내 수신 — 결제 확인 후 질문지·제출 링크를 보내드려요.'],
+      ['STEP 2', '3종 자료 제출 — ① 아이 발달·생활 사전 질문지 ② 부모 양육태도 체크 설문지 ③ 아이 놀이·행동 패턴(집에서 노는 1~3분 짧은 영상 또는 구체적 행동·고민 텍스트)'],
+      ['STEP 3', '아동심리학 박사수료 숨결샘의 1:1 분석 — 아이 놀이 신호 × 양육태도 패턴 교차 분석'],
+      ['STEP 4', '3종 자료 확인 후 48시간 내 1:1 맞춤 피드백 리포트(PDF) 발송 + 후속 질의응답 1회'],
+      ['리포트 구성', '① 아이 행동 읽기 ② 양육태도 피드백 ③ 하루 10분 맞춤 놀이 3가지'],
+      ['심층 피드백', '기본 리포트 39,000원 · 질의응답 확장 또는 추후 Zoom 화상 피드백은 별도 문의']
+    ],
+    uses: [
+      '사전 질문지를 쓰며 그동안 미뤄 둔 고민을 정리해요',
+      '아이가 노는 모습은 편집 없이 1~3분만 촬영하면 돼요 — 어려우면 장면을 글로 적어 주세요',
+      '48시간 안에 도착한 PDF 리포트를 읽고, 후속 질의응답 1회로 궁금한 점을 물어요'
+    ],
+    care: [
+      '비대면 무형(디지털) 상품이에요. 자료 제출·분석 착수 전에는 환불 가능하고, 착수 후에는 환불이 어려워요.',
+      '리포트 발송은 3종 자료 제출 확인 후 48시간(영업일 기준) 이내예요. 주말·공휴일은 제외됩니다.',
+      '이 리포트는 심리교육·양육 코칭 목적의 자료이며, 의학적 진단이나 의료 상담을 대신하지 않아요. 아이나 가족의 안전이 위험한 상황이라면 먼저 전문 기관(아동보호 112 · 자살예방상담 109)의 도움을 받아 주세요.',
+      '질문지·영상·리포트 내용은 비밀이 보장되며 동의 없이 외부에 공유하지 않아요. 영상은 아이 이름·얼굴이 드러나지 않아도 괜찮아요.',
+      '아래 ‘1분 무료 체크’로 우리 아이 신호와 나의 반응 유형을 먼저 가볍게 짚어 볼 수 있어요.'
+    ]
   }
 ];
 
@@ -1537,11 +1622,13 @@ const grid = $('#productGrid');
 const badgeOf = p => p.variants
   ? `<span class="card-badge dual">${p.badgeText || 'PDF · 실물 선택'}</span>`
   : (isForm(p)
-    ? '<span class="card-badge form">구글폼 신청</span>'
+    ? `<span class="card-badge form">${p.badgeText || '구글폼 신청'}</span>`
     : (SMARTSTORE_URL
       ? '<span class="card-badge store">스마트스토어</span>'
       : '<span class="card-badge soon">스마트스토어 12월</span>'));
-const channelLine = p => p.variants
+const channelLine = p => p.channelNote
+  ? `<span class="card-channel">${p.channelNote}</span>`
+  : p.variants
   ? `<span class="card-channel">${p.variantNote || 'PDF는 구글폼 · 실물책은 스마트스토어'}</span>`
   : (isForm(p)
     ? '<span class="card-channel">구글폼 · 계좌이체 즉시 신청</span>'
@@ -1553,8 +1640,8 @@ const priceBlock = p => p.variants
       </span>`
   : `<span class="card-price">
         <span class="price-now"><b>${won(p.price)}</b>원</span>
-        <span class="price-was">${won(p.was)}원</span>
-        <span class="price-off">${Math.round((1 - p.price / p.was) * 100)}%</span>
+        ${p.was ? `<span class="price-was">${won(p.was)}원</span>
+        <span class="price-off">${Math.round((1 - p.price / p.was) * 100)}%</span>` : ''}
       </span>`;
 
 grid.innerHTML = PRODUCTS.map(p => `
@@ -1682,12 +1769,12 @@ function paintModal(p, kind, variant) {
   $('#mWas').textContent = was ? won(was) + '원' : '';
   $('#mWas').style.display = was ? '' : 'none';
   $('#mPriceNote').textContent = isCourse ? '임시 표기'
-    : (v ? (v.priceNote || (form ? 'PDF 가격' : '실물 가격')) : (form ? '오픈 특가' : '오픈 특가'));
+    : (v ? (v.priceNote || (form ? 'PDF 가격' : '실물 가격')) : (p.priceNote || '오픈 특가'));
   $('#mTag').textContent = (v && v.tag)
     ? v.tag
-    : (form
+    : (p.mTag || (form
       ? (isCourse ? '온라인 수강 · 실기 기록 · 수료증 발급' : '구글폼 신청 · 계좌이체 · 디지털 발송')
-      : (SMARTSTORE_URL ? '마음숨 스토어 · 배송비 3,000원' : '스마트스토어 12월 오픈 · 사전 예약 DM'));
+      : (SMARTSTORE_URL ? '마음숨 스토어 · 배송비 3,000원' : '스마트스토어 12월 오픈 · 사전 예약 DM')));
   $('#mItems').innerHTML = items.map(t => `<li>${t}</li>`).join('');
   $('#mBuy').innerHTML = buyLabel(channel) + ' <span class="arw">→</span>';
   $('#mBuy').dataset.name = p.title;
@@ -1701,13 +1788,14 @@ function paintModal(p, kind, variant) {
       + modalChannel('dm', '인스타 DM', '')
     : (modalChannel('store', '스마트스토어', url) + modalChannel('dm', SMARTSTORE_URL ? '인스타 DM' : '사전 예약 DM', ''));
   $('#mFine').textContent = (v && v.fine) ? v.fine
+    : (p.fine ? p.fine
     : (form
       ? (isCourse
         ? '가격과 모집 일정은 임시 표기입니다. 구글폼에서 계좌이체로 신청하시면 순차적으로 안내드려요.'
         : '구글폼에서 계좌이체로 신청하시면 확인 후 파일을 보내드려요.')
       : (SMARTSTORE_URL
         ? '실물 상품은 「마음숨 스토어」에서 구매하실 수 있어요. 배송비 3,000원 별도로 보내드려요.'
-        : '스마트스토어는 12월 오픈 예정입니다. 지금은 인스타 DM으로 사전 예약을 받아요.'));
+        : '스마트스토어는 12월 오픈 예정입니다. 지금은 인스타 DM으로 사전 예약을 받아요.')));
 }
 
 function renderVariantChips(p, selected) {
@@ -1770,6 +1858,11 @@ function openModal(p, kind = 'product') {
   $('#mPoint').textContent = p.point;
   renderVariantChips(p, variant);
   paintModal(p, kind, variant);
+  const checkLink = $('#mCheck');
+  if (checkLink) {
+    if (p.checkUrl) { checkLink.href = p.checkUrl; checkLink.hidden = false; }
+    else { checkLink.hidden = true; }
+  }
 
   modal.classList.add('show');
   modal.setAttribute('aria-hidden', 'false');
@@ -1858,7 +1951,7 @@ function syncChannelState() {
     const fDot = $('[data-form-dot]', box), fTxt = $('[data-form-text]', box), fLink = $('[data-form-link]', box);
     if (fDot) fDot.classList.toggle('on', formOn);
     if (fTxt) fTxt.textContent = formOn
-      ? '구글폼(계좌이체)으로 01 상품과 02·03·04·07의 PDF, 자격증 두 과정을 바로 신청할 수 있어요.'
+      ? '구글폼(계좌이체)으로 01 상품, 02·03·04·07의 PDF, 08 1:1 맞춤 리포트, 자격증 두 과정을 바로 신청할 수 있어요.'
       : '구글폼 신청은 준비 중이에요. 지금은 인스타 DM·이메일로 먼저 신청받고 있어요.';
     if (fLink) {
       fLink.href = formOn ? GOOGLE_FORM_URL : 'https://ig.me/m/mindmove_lab';

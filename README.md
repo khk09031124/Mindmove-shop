@@ -260,3 +260,27 @@ const PER_ITEM_URL    = {};   // 상품별 개별 링크가 필요할 때만: { 
 - 04 모달도 같은 값으로 PDF ↔ 실물책 전환 확인(26,000 / 35,000)
 - 02·04 카드·모달·자격증·히어로 이미지 전부 `draggable="false"`, `getComputedStyle` `user-select:none` · `-webkit-user-drag:none`, `contextmenu`·`dragstart`·`selectstart` 차단 코드 로드 확인
 - 스크린샷: `shots/live-cards-02-04-price-*.png`, `shots/live-modal-02-pdf-*.png`, `shots/live-modal-02-book-*.png`, `shots/live-modal-04-pdf-*.png`, `shots/live-modal-04-book-*.png`, `shots/live-collection-02-04-options-*.png`, `shots/live-footer-copyright-*.png`
+
+## 08 1:1 맞춤 리포트 + 1분 무료 체크 추가 (2026-12-21)
+
+기존 01~07 상품과 레이아웃·스타일은 그대로 두고, 기존 틀에 맞춰 **08 상품**과 **`parent-check.html`(1분 무료 체크)** 만 추가했습니다. 라이브: https://khk09031124.github.io/Mindmove-shop/ · 체크: https://khk09031124.github.io/Mindmove-shop/parent-check.html
+
+### 08 우리 아이 놀이·양육태도 1:1 맞춤 리포트
+- **상품명**: `우리 아이 놀이·양육태도 1:1 맞춤 리포트` (카드 번호 `08`) · **가격 39,000원** (정가 취소선 없음) · 채널 `구글폼 신청`
+- **진행 4단계**: ① 상품 결제 및 접수 안내 수신 → ② 3종 자료 제출(① 사전 질문지 ② 부모 양육태도 체크 설문지 ③ 아이 놀이·행동 패턴: 1~3분 영상 또는 텍스트) → ③ 아동심리학 박사수료 숨결샘의 1:1 분석(아이 놀이 신호 × 양육태도 패턴 교차) → ④ 48시간 내 1:1 맞춤 피드백 리포트(PDF) 발송 + 후속 질의응답 1회
+- **대표이미지**: `assets/p8-play-report.jpg` (1200×1200) — 자연광 나무 테이블 위 원목 놀이 블록·노트·펜·찻잔 실사 컷(`images` 생성)
+- **모달**: `specRows`에 4단계·리포트 구성·심층 피드백(질의응답 확장 또는 추후 Zoom 화상 피드백은 별도 문의)을 넣었고, `mCheck` 버튼으로 무료 체크 페이지로 연결됩니다. `badgeText`·`channelNote`·`priceNote`·`mTag`·`fine`·`checkUrl` 필드를 새로 지원합니다(기존 상품 동작은 그대로).
+- **카테고리 필터**: `1:1 맞춤 리포트 1` 칩 추가(`data-filter="report"`). 전체 8 / 디지털 3 / 실물 3 / 1:1 맞춤 리포트 1 / 이모티콘·스티커 1. 컬렉션 제목 `Collection 01 — 08`, 히어로 `8 Collections`로 갱신.
+- **컬렉션 하단 무료 체크 배너**: `a.freecheck` → `parent-check.html`.
+
+### 1분 무료 체크 (`parent-check.html`)
+- 6문항(아이 신호 3 + 양육 반응 3), 선택 시 자동으로 다음 질문으로 넘어가고 결과 화면에서 **아이 놀이·행동 신호 유형 3종 × 양육 반응 유형 4종**과 오늘의 한 문장(12조합)을 보여줍니다.
+- 결과 하단 CTA: `1:1 상세 맞춤 리포트 신청하기` → 숨결샘 통합 구글폼 / `마음숨 스토어에서 보기` / `인스타 DM으로 문의`. 아래에 4단계 진행 안내와 유의사항을 함께 표시합니다.
+- 진단이 아닌 자기점검 안내, 의학적 진단·의료 상담 대체 아님 문구, 위험 상황 시 기관 안내(아동보호 112 · 자살예방상담 109) 포함.
+
+### 확인한 것 (2026-12-21, 라이브 페이지 실제 렌더링)
+- 08 카드 표시: `1:1 맞춤 리포트` 배지 · `39,000원` · `구글폼 접수 · 48시간 내 PDF 발송`
+- 08 모달: `39,000원` · `비대면 맞춤 PDF 리포트` · `specRows` 7행 · `mCheck` 버튼 노출(`href="parent-check.html"`) · 구매 버튼 → 통합 구글폼
+- 06 등 기존 상품 모달에서는 `mCheck` 버튼이 숨겨짐(회귀 없음), 필터별 노출 수 8/3/3/1/1 정상
+- `parent-check.html`: 6문항 진행·뒤로가기·결과·다시 체크하기 동작, 콘솔 오류 0건
+- 검수 캡처: `downloads/parent-counseling-store/shop-08-preview.png`, `check-preview.png`
