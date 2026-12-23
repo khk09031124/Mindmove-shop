@@ -1,0 +1,27 @@
+{
+  "name": "숨결샘 놀이·부모상담",
+  "short_name": "숨결샘 상담",
+  "description": "우리 아이 놀이 성향 1분 무료 체크 · 사전 질문지 · 부모 양육태도 1:1 맞춤 리포트",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF7F2",
+  "theme_color": "#5F745D",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

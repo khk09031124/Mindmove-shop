@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FAF7F2">
+<title>숨결샘 놀이·부모상담</title>
+<meta name="description" content="우리 아이 놀이 성향 1분 무료 체크 · 사전 질문지 · 부모 양육태도 1:1 맞춤 리포트 — 숨결샘 Mind &amp; Move Lab">
+<!-- PWA: 홈 화면에 추가하면 앱처럼 열립니다 -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="숨결샘 상담">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<!-- 웹폰트: 로드가 늦거나 실패해도 아래 CSS의 시스템 글꼴로 바로 보입니다 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" crossorigin="anonymous">
+<style>
+  /* 이 화면의 결
+     떠오른 세 가지: (1) 유리병에 담긴 계절의 씨앗 카드, (2) 햇살 드는 놀이방의 나무 트레이, (3) 상담사의 린넨 표지 기록 노트.
+     고른 것: 상담사의 린넨 표지 기록 노트 — 따뜻한 귀리빛 종이 바탕(#FAF7F2) 위에 흰 기록 카드가 위에서 아래로
+     가지런히 얹히고, 세이지 잉크(#5F745D)로 제목·표시를, 모래빛(#B88D6B)은 작은 표식에만 쓴다.
+     화면의 모든 것은 한 장의 상담 기록지를 읽듯 위에서 아래로 흐른다. */
+  :root{
+    --ground:#FAF7F2;
+    --card:#FFFFFF;
+    --field:#FFFDF9;
+    --line:#E5DDD0;
+    --line-soft:#EFE8DE;
+    --text:#2E2722;
+    --quiet:#665B52;
+    --faint:#8A7E73;
+    --sage:#5F745D;
+    --sage-deep:#475B45;
+    --sage-tint:#EDF1EB;
+    --sand:#B88D6B;
+    --sand-tint:#F7EEE3;
+    --clay:#8A5F3F;
+    --danger:#9C3B2B;
+    --shadow:0 1px 2px rgb(46 39 34 / .05), 0 6px 20px rgb(46 39 34 / .05);
+    --sans:'Pretendard Variable',Pretendard,system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+    --serif:Hahmlet,'Nanum Myeongjo',serif;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  html,body{overflow-x:clip}
+  body{
+    margin:0;background:var(--ground);color:var(--text);
+    font-family:var(--sans);font-size:15.5px;line-height:1.62;
+    word-break:keep-all;overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
+  }
+  button{font:inherit;color:inherit;cursor:pointer}
+  h1,h2,h3,p,ol,ul{margin:0;padding:0}
+  ol,ul{list-style:none}
+  [hidden]{display:none!important}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  button:focus-visible,input:focus-visible,textarea:focus-visible,label:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
+
+  /* ── 틀 ── */
+  .app{max-width:480px;margin:0 auto;min-height:100dvh;background:var(--ground);position:relative}
+  .appbar{
+    position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:8px 18px;padding-top:calc(8px + env(safe-area-inset-top));
+    background:rgb(250 247 242 / .94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft);
+  }
+  .brand{display:flex;align-items:baseline;gap:7px;min-width:0}
+  .brand-name{font-family:var(--serif);font-weight:600;font-size:20px;letter-spacing:-.01em;line-height:1.2}
+  .brand-sub{font-size:12.5px;color:var(--quiet);white-space:nowrap}
+  .switch{display:flex;flex:none;background:#EFE8DE;border-radius:999px;padding:3px}
+  .switch button{min-height:44px;padding:0 13px;border:0;border-radius:999px;background:none;font-size:13.5px;font-weight:600;color:var(--quiet);line-height:1}
+  .switch button[aria-selected="true"]{background:#fff;color:var(--sage-deep);font-weight:700;box-shadow:0 1px 3px rgb(46 39 34 / .12)}
+  .switch button:active{color:var(--sage-deep)}
+
+  #parentView{padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+  .tab-panel{padding:18px 18px 28px}
+
+  /* ── 하단 탭 ── */
+  .nav{position:fixed;left:0;right:0;bottom:0;z-index:45;background:rgb(250 247 242 / .97);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+  .nav-in{max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);padding:5px 8px 4px}
+  .nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;border:0;background:none;color:var(--quiet);font-size:12px;font-weight:600;border-radius:14px;line-height:1.2}
+  .nav button svg{width:24px;height:24px}
+  .nav button[aria-current="page"]{color:var(--sage-deep);font-weight:700}
+  .nav button[aria-current="page"] svg{stroke-width:2.2}
+  .nav button:active{background:var(--sand-tint)}
+
+  /* ── 공통 활자 ── */
+  .display{font-family:var(--serif);font-weight:600;letter-spacing:-.02em;line-height:1.36;color:var(--text)}
+  .h2{font-family:var(--serif);font-size:19px;font-weight:600;letter-spacing:-.01em;margin-bottom:12px}
+  .lede{font-size:15px;color:var(--quiet);line-height:1.62}
+  .kicker{font-size:13px;font-weight:700;color:var(--clay);margin-bottom:6px}
+  .fine{font-size:12.5px;color:var(--quiet);line-height:1.55;margin-top:10px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+  .card + .card{margin-top:12px}
+  .card-title{font-size:14.5px;font-weight:700;letter-spacing:-.01em;margin-bottom:12px}
+
+  .btn{
+    display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;padding:12px 18px;
+    border-radius:16px;border:1px solid transparent;background:var(--sage);color:#fff;
+    font-size:16px;font-weight:700;letter-spacing:-.01em;line-height:1.35;text-align:center;
+    transition:transform .08s ease,background .15s ease;
+  }
+  .btn:active{transform:scale(.985);background:var(--sage-deep)}
+  .btn.ghost{background:var(--card);border-color:var(--line);color:var(--text);font-weight:600}
+  .btn.ghost:active{background:var(--sand-tint)}
+  .btn[disabled]{opacity:.45;cursor:default;transform:none}
+  .stack{display:grid;gap:10px;margin-top:18px}
+  .link{background:none;border:0;padding:12px 6px;font-size:14.5px;font-weight:600;color:var(--sage-deep);min-height:44px}
+  .link[disabled]{color:#B4A99C}
+
+  /* ── 홈 ── */
+  .hero{padding:8px 0 4px}
+  .hero-top{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+  .hero-top svg{width:36px;height:36px;flex:none}
+  .hello{font-size:14px;color:var(--quiet)}
+  .hero .display{font-size:30px;margin-bottom:12px}
+  .hero .btn{margin-top:18px}
+  .notice{display:flex;gap:7px;align-items:flex-start;margin-top:12px;font-size:13px;color:var(--quiet);background:var(--sand-tint);border-radius:12px;padding:10px 12px;line-height:1.45}
+  .notice svg{flex:none;width:17px;height:17px;margin-top:2px;color:var(--clay)}
+  .mine{display:grid;gap:8px;margin-top:14px}
+  .mine-row{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:46px;width:100%;text-align:left;background:var(--sage-tint);border:1px solid #D9E2D5;border-radius:14px;padding:10px 14px;font-size:13.5px;color:var(--sage-deep)}
+  .mine-row span{font-weight:600;color:var(--quiet)}
+  .mine-row b{font-weight:700}
+  .block{margin-top:26px}
+  .steps{display:grid;gap:10px}
+  .step{display:grid;grid-template-columns:30px 1fr 20px;gap:10px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;min-height:76px;box-shadow:var(--shadow)}
+  .step:active{background:var(--sand-tint)}
+  .step-no{font-family:var(--serif);font-size:24px;color:var(--sage);line-height:1;font-weight:600}
+  .step-title{display:block;font-weight:700;font-size:15.5px;letter-spacing:-.01em;line-height:1.4}
+  .step-desc{display:block;font-size:13.5px;color:var(--quiet);line-height:1.5;margin-top:2px}
+  .step .chev{width:20px;height:20px;color:var(--faint)}
+
+  /* ── 무료 체크 ── */
+  .quiz-head{display:flex;align-items:center;gap:12px;margin-top:2px}
+  .quiz-count{font-size:13px;font-weight:700;color:var(--sage-deep);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .prog{flex:1;height:6px;border-radius:999px;background:#EBE3D7;overflow:hidden}
+  .prog i{display:block;height:100%;background:var(--sage);border-radius:999px;transition:width .25s ease}
+  .prog.big{height:8px}
+  .q-title{font-size:21px;font-weight:700;line-height:1.42;letter-spacing:-.015em;margin:20px 0 6px}
+  .q-help{font-size:13.5px;color:var(--quiet);margin-bottom:16px}
+  .opts{display:grid;gap:10px}
+  .opt{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;min-height:62px;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--card);font-size:15.5px;font-weight:500;line-height:1.45;box-shadow:var(--shadow);transition:background .12s,border-color .12s,transform .08s}
+  .opt:active{transform:scale(.99)}
+  .opt.on{border-color:var(--sage);background:var(--sage-tint);font-weight:700}
+  .opt .mark{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid #CFC4B4;display:grid;place-items:center;color:#fff}
+  .opt.on .mark{background:var(--sage);border-color:var(--sage)}
+  .opt .mark svg{width:13px;height:13px;opacity:0}
+  .opt.on .mark svg{opacity:1}
+  .quiz-foot{display:flex;justify-content:space-between;margin-top:14px}
+
+  .result-type{font-size:32px;margin:2px 0 6px}
+  .result-line{font-size:16.5px;font-weight:700;margin-bottom:10px;color:var(--sage-deep);line-height:1.45}
+  .result-desc{font-size:15.5px;color:var(--text);line-height:1.72}
+  .res-block{margin-top:18px;display:grid;gap:12px}
+  .res-block .card + .card{margin-top:0}
+
+  .bar-row{display:grid;grid-template-columns:64px 1fr 36px;gap:10px;align-items:center;font-size:13px;min-height:30px}
+  .bar-row .bname{color:var(--quiet);white-space:nowrap}
+  .bar-row.top .bname{color:var(--text);font-weight:700}
+  .btrack{height:10px;border-radius:999px;background:#EFE8DE;overflow:hidden}
+  .btrack i{display:block;height:100%;background:#A9B7A7;border-radius:999px}
+  .bar-row.top .btrack i{background:var(--sage)}
+  .bval{text-align:right;font-variant-numeric:tabular-nums;color:var(--quiet);font-weight:600}
+  .bar-row.top .bval{color:var(--sage-deep)}
+  .tip-card{background:var(--sage-tint);border-color:#D9E2D5}
+  .tip-k{font-size:13px;font-weight:700;color:var(--sage-deep);margin-bottom:4px}
+  .tip-title{font-family:var(--serif);font-size:19px;font-weight:600;margin-bottom:6px;line-height:1.4}
+  .tip-body{font-size:14.5px;line-height:1.68}
+
+  /* ── 사전 질문지 ── */
+  .page-head{margin-bottom:14px}
+  .page-title{font-size:26px;margin-bottom:6px}
+  .mini-status{margin-bottom:14px;background:var(--sage-tint);border-color:#D9E2D5}
+  .mini-status .card-title{margin-bottom:4px;color:var(--sage-deep)}
+  .stepper{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:14px 0 18px}
+  .stepper li{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--quiet);font-weight:600;padding:8px;border-radius:12px;background:var(--card);border:1px solid var(--line-soft);min-width:0;white-space:nowrap}
+  .stepper li .s-no{flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid #CFC4B4;display:grid;place-items:center;font-size:11.5px;font-weight:700;color:var(--quiet)}
+  .stepper li.cur{border-color:var(--sage);color:var(--sage-deep);background:var(--sage-tint)}
+  .stepper li.cur .s-no{border-color:var(--sage);background:var(--sage);color:#fff}
+  .stepper li.done{color:var(--sage-deep)}
+  .stepper li.done .s-no{background:var(--sage);border-color:var(--sage);color:#fff}
+
+  .field{margin-bottom:18px}
+  .flabel{display:flex;align-items:baseline;gap:6px;font-size:14.5px;font-weight:700;margin-bottom:8px;line-height:1.4}
+  .sub{font-weight:500;font-size:12.5px;color:var(--quiet)}
+  .field input[type=text],.field textarea,.memo-input{display:block;width:100%;font:inherit;font-size:16px;line-height:1.5;color:var(--text);background:var(--field);border:1px solid var(--line);border-radius:14px;padding:12px 14px;appearance:none;-webkit-appearance:none}
+  .field textarea{resize:vertical;min-height:92px}
+  .memo-input{min-height:80px;resize:vertical}
+  input::placeholder,textarea::placeholder{color:#7C7166}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14.5px;font-weight:500;color:var(--text);display:inline-flex;align-items:center;line-height:1.2;transition:background .12s,border-color .12s}
+  .chip:active{background:var(--sand-tint)}
+  .chip.on{background:var(--sage);border-color:var(--sage);color:#fff;font-weight:700}
+  .agree{display:flex;gap:10px;align-items:flex-start;min-height:48px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--field);font-size:14px;line-height:1.5;cursor:pointer}
+  .agree input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--sage)}
+  .navrow{display:grid;gap:10px;margin-top:20px}
+  .navrow.two{grid-template-columns:88px 1fr}
+  .err{color:var(--danger);font-size:13.5px;font-weight:600;margin-top:10px}
+
+  .upload{width:auto;display:inline-flex;min-height:48px;font-size:14.5px;padding:10px 16px;border-radius:14px}
+  .scale-guide{display:flex;justify-content:space-between;font-size:12.5px;color:var(--quiet);margin:0 0 12px;font-weight:600}
+  .scale-item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;box-shadow:var(--shadow)}
+  .scale-area{font-size:12.5px;font-weight:700;color:var(--sage-deep);margin-bottom:4px}
+  .scale-q{font-size:15px;line-height:1.55;font-weight:500;margin-bottom:10px}
+  .scale-btns{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+  .scale-btns button{min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--field);font-size:15px;font-weight:600;color:var(--quiet);font-variant-numeric:tabular-nums}
+  .scale-btns button.on{background:var(--sage);border-color:var(--sage);color:#fff}
+  .progress-text{font-size:13px;color:var(--quiet);font-weight:600;margin:4px 2px 14px;font-variant-numeric:tabular-nums}
+  .price-card{margin-top:4px;background:var(--sand-tint);border-color:#EADBC8}
+  .price-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
+  .price-name{font-size:14.5px;font-weight:700;line-height:1.4}
+  .price{font-family:var(--serif);font-size:21px;font-weight:600;color:var(--clay);white-space:nowrap}
+  .price-list{display:grid;gap:4px;font-size:13.5px;color:var(--quiet);margin-bottom:10px}
+  .price-list li{padding-left:12px;position:relative}
+  .price-list li::before{content:"";position:absolute;left:0;top:.72em;width:4px;height:4px;border-radius:50%;background:var(--sand)}
+  .demo-note{font-size:12.5px;line-height:1.5;color:var(--clay);background:rgb(255 255 255 / .7);border-radius:10px;padding:8px 10px}
+
+  .form-done{padding-top:4px}
+  .done-mark{width:56px;height:56px;border-radius:50%;background:var(--sage-tint);color:var(--sage);display:grid;place-items:center;margin-bottom:12px}
+  .form-done .display{font-size:26px;margin-bottom:6px}
+  .form-done .card{margin-top:14px}
+  .prio{font-size:13.5px;color:var(--clay);font-weight:600;margin-bottom:8px}
+  .prio b{color:var(--sage-deep)}
+
+  .timeline{display:grid;grid-template-columns:repeat(3,1fr);margin:16px 0 4px}
+  .tl-step{position:relative;text-align:center;font-size:12.5px;color:var(--quiet);font-weight:600;padding-top:30px;line-height:1.35}
+  .tl-step::before{content:"";position:absolute;top:11px;left:0;right:0;height:2px;background:var(--line)}
+  .tl-step:first-child::before{left:50%}
+  .tl-step:last-child::before{right:50%}
+  .tl-dot{position:absolute;top:2px;left:50%;transform:translateX(-50%);width:20px;height:20px;border-radius:50%;background:var(--card);border:2px solid #CFC4B4;z-index:1}
+  .tl-step.reached{color:var(--sage-deep)}
+  .tl-step.reached .tl-dot{background:var(--sage);border-color:var(--sage)}
+  .tl-step.reached::before{background:var(--sage)}
+
+  /* ── 리포트 ── */
+  .report{border:1px solid var(--line);border-radius:22px;background:var(--card);overflow:hidden;box-shadow:var(--shadow)}
+  .report-cover{padding:22px 18px 20px;background:#F4EEE4;border-bottom:1px solid var(--line-soft)}
+  .report-cover .display{font-size:25px;line-height:1.42;margin-bottom:10px}
+  .report-meta{font-size:14px;font-weight:700;color:var(--sage-deep)}
+  .report-by{font-size:13px;color:var(--quiet);margin-top:2px}
+  .rsec{padding:20px 18px 2px}
+  .rh{font-family:var(--serif);font-size:18px;font-weight:600;margin-bottom:10px;letter-spacing:-.01em;line-height:1.4}
+  .rsec > p{font-size:15px;line-height:1.74;color:var(--text)}
+  .rsec > p + p{margin-top:10px}
+  .tagrow{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+  .tag{font-size:12.5px;font-weight:600;color:var(--sage-deep);background:var(--sage-tint);border-radius:999px;padding:5px 11px;line-height:1.3}
+  .points{display:grid;gap:10px;margin-top:4px}
+  .point{background:var(--field);border:1px solid var(--line-soft);border-radius:14px;padding:13px 14px}
+  .point h3{font-size:15px;font-weight:700;margin-bottom:3px;line-height:1.45}
+  .point p{font-size:14px;color:var(--quiet);line-height:1.62}
+  .plays{display:grid;gap:10px;margin-top:4px}
+  .play{border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--field)}
+  .play-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
+  .play h3{font-family:var(--serif);font-size:17px;font-weight:600;line-height:1.4}
+  .time{flex:none;font-size:12.5px;font-weight:700;color:var(--clay);background:var(--sand-tint);border-radius:999px;padding:3px 9px;white-space:nowrap}
+  .play p{font-size:14px;line-height:1.66}
+  .play .why{margin-top:6px;color:var(--clay);font-size:13px;font-weight:600;line-height:1.5}
+  .scripts{display:grid;gap:12px;margin-top:4px}
+  .script{border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--field)}
+  .script .sit{font-size:12.5px;font-weight:700;color:var(--clay);margin-bottom:8px;line-height:1.4}
+  .script ol{display:grid;gap:6px}
+  .script li{display:flex;gap:8px;font-size:14.5px;line-height:1.55}
+  .script li b{flex:none;width:20px;height:20px;border-radius:50%;background:var(--sage-tint);color:var(--sage-deep);font-size:11.5px;display:grid;place-items:center;margin-top:2px;font-weight:700}
+  .script li .wait{color:var(--quiet)}
+  .report-foot{padding:18px 18px 20px;display:grid;gap:10px}
+  .chart svg{display:block;width:100%;max-width:300px;height:auto;margin:0 auto}
+  .chart-rows{display:grid;gap:8px;margin-top:8px}
+  .hints{margin-top:12px;display:grid;gap:8px}
+  .hint{font-size:13.5px;line-height:1.6;color:var(--quiet)}
+  .hint b{display:block;color:var(--text);font-size:13.5px}
+
+  .missions{margin-top:24px}
+  .mic-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+  .mic-head .h2{margin-bottom:0}
+  .mcount{font-size:13.5px;font-weight:700;color:var(--sage-deep);font-variant-numeric:tabular-nums}
+  .missions .prog{margin-bottom:14px}
+  .week{font-size:13px;font-weight:700;color:var(--clay);margin:14px 2px 6px}
+  .mission{display:flex;gap:11px;align-items:flex-start;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 13px;min-height:52px;margin-bottom:8px;font-size:14.5px;line-height:1.5}
+  .mission .box{flex:none;width:24px;height:24px;border-radius:8px;border:1.5px solid #CFC4B4;display:grid;place-items:center;color:#fff;background:var(--card)}
+  .mission .box svg{width:15px;height:15px;opacity:0}
+  .mission[aria-checked="true"]{background:var(--sage-tint);border-color:#CFDCCB}
+  .mission[aria-checked="true"] .box{background:var(--sage);border-color:var(--sage)}
+  .mission[aria-checked="true"] .box svg{opacity:1}
+  .mission[aria-checked="true"] .mtext{color:var(--quiet)}
+
+  /* ── 상담사 ── */
+  #counselorView{padding:18px 18px calc(30px + env(safe-area-inset-bottom))}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 8px;text-align:center}
+  .stat b{display:block;font-family:var(--serif);font-size:24px;font-weight:600;color:var(--sage-deep);line-height:1.2}
+  .stat span{font-size:12.5px;color:var(--quiet);font-weight:600}
+  .apps{display:grid;gap:10px}
+  .applicant{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow)}
+  .applicant:active{background:var(--sand-tint)}
+  .ap-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+  .ap-name{font-size:16px;font-weight:700;line-height:1.4}
+  .ap-age{font-size:13.5px;color:var(--quiet);font-weight:500;margin-left:5px}
+  .pill{flex:none;font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px;white-space:nowrap;line-height:1.3}
+  .pill.received{background:var(--sand-tint);color:var(--clay)}
+  .pill.analyzing{background:var(--card);border:1px solid var(--sage);color:var(--sage-deep)}
+  .pill.done{background:var(--sage);color:#fff}
+  .ap-tags{font-size:13px;color:var(--quiet);line-height:1.5}
+  .ap-meta{font-size:12.5px;color:var(--quiet);margin-top:5px}
+  .dback{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 4px;border:0;background:none;font-size:14.5px;font-weight:700;color:var(--sage-deep);margin-bottom:4px}
+  .dhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:4px}
+  .dhead .display{font-size:25px}
+  .dmeta{font-size:13px;color:var(--quiet);margin-bottom:16px}
+  .dblock{margin-bottom:16px}
+  .dlabel{font-size:13px;font-weight:700;color:var(--clay);margin-bottom:8px}
+  .dtext{font-size:14.5px;line-height:1.65;background:var(--field);border:1px solid var(--line-soft);border-radius:14px;padding:12px 14px}
+  .dtext.empty{color:var(--quiet)}
+  .status-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .status-btns button{min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:600;color:var(--quiet);line-height:1.3}
+  .status-btns button.cur{background:var(--sage);border-color:var(--sage);color:#fff;font-weight:700}
+  .fb-row{display:grid;gap:8px}
+  .fb-row .btn{min-height:48px;font-size:15px}
+
+  #toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translate(-50%,12px);max-width:340px;width:max-content;background:#2E2722;color:#FAF7F2;font-size:14px;font-weight:600;line-height:1.45;padding:12px 16px;border-radius:14px;box-shadow:0 10px 30px rgb(0 0 0 / .2);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60;text-align:center}
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (min-width:640px){
+    .app{box-shadow:0 0 0 1px var(--line-soft),0 20px 60px rgb(46 39 34 / .06)}
+    .nav-in{padding:5px 14px 4px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="appbar">
+    <div class="brand">
+      <span class="brand-name">숨결샘</span>
+      <span class="brand-sub">놀이·부모상담</span>
+    </div>
+    <div class="switch" role="tablist" aria-label="화면 전환">
+      <button type="button" id="btnViewParent" role="tab" aria-selected="true">부모님</button>
+      <button type="button" id="btnViewCounselor" role="tab" aria-selected="false">상담사</button>
+    </div>
+  </header>
+
+  <main id="parentView">
+    <!-- 홈 -->
+    <section id="tab-home" class="tab-panel" aria-label="홈">
+      <div class="hero">
+        <div class="hero-top">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 34V20" stroke="#5F745D" stroke-width="1.8" stroke-linecap="round"/><path d="M20 22c-7 0-11-4-11-11 7 0 11 4 11 11Z" fill="#DCE5D9" stroke="#5F745D" stroke-width="1.6" stroke-linejoin="round"/><path d="M20 17c0-6 4-10 11-10 0 6-4 10-11 10Z" fill="#EDF1EB" stroke="#5F745D" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <p class="hello">안녕하세요, 부모님</p>
+        </div>
+        <h1 class="display">아이 노는 모습 속에<br>마음의 결이 보여요.</h1>
+        <p class="lede">아동심리학 박사수료 심리상담사가 함께 보는 우리 아이 놀이·양육 패턴</p>
+        <button type="button" class="btn" id="homeCta">1분 무료 체크 시작하기</button>
+        <p class="notice">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5"/><path d="M12 7.8v.2"/></svg>
+          <span>의학적 진단이 아닌 양육 패턴 점검·코칭 자료입니다</span>
+        </p>
+      </div>
+
+      <div id="homeMine" class="mine" hidden></div>
+
+      <section class="block">
+        <h2 class="h2">이렇게 진행돼요</h2>
+        <ol class="steps">
+          <li><button type="button" class="step" data-go="check">
+            <span class="step-no">1</span>
+            <span class="step-body"><span class="step-title">1분 무료 체크</span><span class="step-desc">6문항으로 아이의 놀이 성향을 먼저 만나 봐요</span></span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg>
+          </button></li>
+          <li><button type="button" class="step" data-go="form">
+            <span class="step-no">2</span>
+            <span class="step-body"><span class="step-title">사전 질문지·놀이 패턴</span><span class="step-desc">아이 기본 정보와 고민, 놀이 장면을 적어요</span></span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg>
+          </button></li>
+          <li><button type="button" class="step" data-go="form3">
+            <span class="step-no">3</span>
+            <span class="step-body"><span class="step-title">양육태도 점검</span><span class="step-desc">8문항 5점 척도로 네 영역의 그래프를 확인해요</span></span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg>
+          </button></li>
+          <li><button type="button" class="step" data-go="report">
+            <span class="step-no">4</span>
+            <span class="step-body"><span class="step-title">맞춤 리포트 & 미션</span><span class="step-desc">10분 놀이 처방 3선과 주차별 미션을 받아요</span></span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg>
+          </button></li>
+        </ol>
+      </section>
+    </section>
+
+    <!-- 무료 체크 -->
+    <section id="tab-check" class="tab-panel" aria-label="1분 무료 체크" hidden>
+      <div id="checkRoot"></div>
+    </section>
+
+    <!-- 사전 질문지 & 신청 -->
+    <section id="tab-form" class="tab-panel" aria-label="사전 질문지와 신청" hidden>
+      <div class="page-head">
+        <h1 class="display page-title">사전 질문지 & 신청</h1>
+        <p class="lede">세 단계만 채우면 1:1 맞춤 리포트를 준비할 수 있어요.</p>
+      </div>
+      <div id="latestApp" class="card mini-status" hidden></div>
+
+      <ol class="stepper" id="stepper" aria-label="신청 단계">
+        <li data-s="1"><span class="s-no">1</span><span>아이 기본</span></li>
+        <li data-s="2"><span class="s-no">2</span><span>놀이 패턴</span></li>
+        <li data-s="3"><span class="s-no">3</span><span>양육태도</span></li>
+      </ol>
+
+      <div id="formBody">
+        <section class="fstep" data-step="1">
+          <div class="field">
+            <label class="flabel" for="fName">아이 호칭 <span class="sub">가명도 괜찮아요</span></label>
+            <input type="text" id="fName" placeholder="예: 민준이" maxlength="20" autocomplete="off">
+          </div>
+          <div class="field">
+            <p class="flabel">나이</p>
+            <div class="chips" id="ageChips" role="group" aria-label="아이 나이"></div>
+          </div>
+          <div class="field">
+            <p class="flabel">성별</p>
+            <div class="chips" id="genderChips" role="group" aria-label="아이 성별"></div>
+          </div>
+          <div class="field">
+            <p class="flabel">지금 가장 고민되는 점 <span class="sub">여러 개 선택 가능</span></p>
+            <div class="chips" id="concernChips" role="group" aria-label="주 고민"></div>
+          </div>
+          <div class="field">
+            <label class="flabel" for="fMemo">지금 가장 궁금한 점 <span class="sub">선택</span></label>
+            <textarea id="fMemo" rows="3" placeholder="예: 옷 입을 때마다 30분씩 떼를 써요"></textarea>
+          </div>
+          <label class="agree"><input type="checkbox" id="fAgree"><span>입력한 내용은 리포트 제작에만 쓰이고, <b>의학적 진단이 아님</b>을 이해했어요.</span></label>
+          <p class="fine">작성 내용은 비밀이 보장되며 동의 없이 외부에 공유하지 않아요.</p>
+          <p id="s1Err" class="err" hidden>아이 호칭, 고민, 동의를 확인해 주세요.</p>
+          <div class="navrow"><button type="button" class="btn" id="s1Next">다음 단계</button></div>
+        </section>
+
+        <section class="fstep" data-step="2" hidden>
+          <div class="field">
+            <p class="flabel">아이의 주요 놀이 장면 <span class="sub">여러 개 선택 가능</span></p>
+            <div class="chips" id="playChips" role="group" aria-label="놀이 장면 태그"></div>
+          </div>
+          <div class="field">
+            <label class="flabel" for="fPlayMemo">최근 기억에 남는 장면 <span class="sub">선택</span></label>
+            <textarea id="fPlayMemo" rows="4" placeholder="상황 → 아이가 한 행동·말 → 나의 반응 순서로 적어 주세요"></textarea>
+          </div>
+          <div class="field">
+            <p class="flabel">놀이 영상 <span class="sub">선택 · 1~3분</span></p>
+            <input type="file" id="fVideo" accept="video/*" class="sr-only">
+            <label for="fVideo" class="btn ghost upload">놀이 영상 첨부하기</label>
+            <p class="fine" id="videoName">실서비스에서는 1~3분 영상 링크로 제출해요. 이 화면은 시연용이라 기기에 있는 파일을 고르기만 해요.</p>
+          </div>
+          <p id="s2Err" class="err" hidden>놀이 장면 태그를 하나 이상 골라 주세요.</p>
+          <div class="navrow two"><button type="button" class="btn ghost" data-back="1">이전</button><button type="button" class="btn" id="s2Next">다음 단계</button></div>
+        </section>
+
+        <section class="fstep" data-step="3" hidden>
+          <p class="lede">최근 2주 동안의 나를 떠올리며 가장 가까운 숫자를 골라 주세요. 정답은 없어요.</p>
+          <div class="scale-guide"><span>1 전혀 아니다</span><span>5 매일 그렇다</span></div>
+          <div id="scaleItems"></div>
+          <p class="progress-text" id="scaleCount" aria-live="polite">8문항 중 0문항 응답</p>
+
+          <div class="card price-card">
+            <div class="price-row"><span class="price-name">우리 아이 놀이·양육태도<br>1:1 맞춤 리포트</span><span class="price">39,000원</span></div>
+            <ul class="price-list">
+              <li>사전 질문지·놀이 패턴·양육태도 4영역 분석</li>
+              <li>A4 5~7쪽 맞춤 리포트 · 영업일 48시간 내 발송</li>
+              <li>발송 후 후속 질문 1회</li>
+            </ul>
+            <p class="demo-note">실제 결제 연동 전 데모 화면입니다 — 실서비스 시 입금·결제가 연결됩니다.</p>
+          </div>
+
+          <div class="navrow two"><button type="button" class="btn ghost" data-back="2">이전</button><button type="button" class="btn" id="s3Submit" disabled>그래프 만들고 제출하기</button></div>
+        </section>
+      </div>
+
+      <section id="formDone" class="form-done" hidden>
+        <div class="done-mark"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
+        <h1 class="display">신청서가 접수되었어요</h1>
+        <p class="lede" id="doneWho"></p>
+        <div class="card">
+          <h2 class="card-title">양육태도 4영역 그래프</h2>
+          <div id="doneChart"></div>
+        </div>
+        <div class="card">
+          <h2 class="card-title">진행 상태</h2>
+          <div id="doneTimeline"></div>
+          <p class="fine">상담사가 상태를 바꾸면 이 타임라인에 바로 반영돼요.</p>
+        </div>
+        <div class="card price-card">
+          <p class="demo-note">데모 화면이라 실제 입금은 없어요. 실서비스에서는 39,000원 입금 확인 후 질문지 링크를 보내 드립니다.</p>
+        </div>
+        <div class="stack">
+          <button type="button" class="btn" id="doneToReport">내 리포트 미리 보기</button>
+          <button type="button" class="btn ghost" id="newApp">새 신청서 작성하기</button>
+        </div>
+      </section>
+    </section>
+
+    <!-- 내 리포트 -->
+    <section id="tab-report" class="tab-panel" aria-label="내 리포트" hidden>
+      <div id="reportMine" hidden></div>
+
+      <article class="report" aria-label="샘플 1:1 맞춤 리포트">
+        <header class="report-cover">
+          <p class="kicker">샘플 리포트</p>
+          <h1 class="display">우리 아이 놀이·양육태도<br>1:1 맞춤 리포트</h1>
+          <p class="report-meta">민준이 · 5세 남아 · 반복 탐색형</p>
+          <p class="report-by">숨결샘 · 아동심리학 박사수료 심리상담사</p>
+        </header>
+
+        <section class="rsec">
+          <h2 class="rh">1. 아이 놀이 성향 요약</h2>
+          <div class="tagrow"><span class="tag">반복 탐색형</span><span class="tag">자기 규칙 세우기</span><span class="tag">손으로 확인하기</span></div>
+          <p>민준이는 같은 놀이를 여러 번 되풀이하며 자기만의 순서와 규칙을 세우는 아이예요. 블록을 같은 순서로 다시 쌓고, 길을 만들면 처음 정한 방향대로 끝까지 이어 가요. 겉으로는 같은 장면이어도 그 안에서 ‘이번엔 이렇게’ 하고 조금씩 달라지는 것을 스스로 발견하고 있어요.</p>
+          <p>옷 입기, 정리, 잠자리처럼 다음으로 넘어가야 하는 순간에는 미리 예고를 받으면 훨씬 수월하게 움직여요. 떼를 쓰는 순간은 고집이라기보다, 하던 놀이의 흐름이 갑자기 끊길 때가 많아요.</p>
+        </section>
+
+        <section class="rsec">
+          <h2 class="rh">2. 양육태도 4영역</h2>
+          <div id="sampleChart"></div>
+          <p style="margin-top:12px">온정·반응성 영역은 이미 바탕이 좋아요. 아이의 감정을 먼저 따라가 주시고, 함께 놀아 주는 시간도 꾸준하세요. 이번 달은 일관성·한계 영역에 작은 규칙을 하나만 정해 2주 동안 같은 말로 지켜 보시길 권해요. 과보호·불안은 걱정이 먼저 앞서는 순간이 있으니, 아이가 스스로 해 볼 10초를 남겨 두면 좋아요.</p>
+        </section>
+
+        <section class="rsec">
+          <h2 class="rh">3. 지금 가장 잘하고 계신 점</h2>
+          <div class="points">
+            <div class="point"><h3>아이의 감정을 먼저 따라가요</h3><p>아이가 화를 낼 때 이유를 묻기 전에 “속상했구나”로 시작해 주세요. 그 한 문장이 아이의 말문을 열어요.</p></div>
+            <div class="point"><h3>하루 한 번 눈 맞춤 놀이</h3><p>짧아도 온전히 눈을 맞추며 노는 시간이 아이에게는 가장 큰 안정이에요. 10분이면 충분해요.</p></div>
+          </div>
+        </section>
+
+        <section class="rsec">
+          <h2 class="rh">4. 이번 주 바로 써보는<br>10분 놀이 처방 3선</h2>
+          <div class="plays">
+            <div class="play">
+              <div class="play-top"><h3>같은 길로 다시 걷기</h3><span class="time">10분</span></div>
+              <p>아이가 만든 블록 길이나 그림을 그대로 다시 따라가요. 순서는 아이가 정하고, 엄마는 “다음은 어디로 갈까?”만 물어 주세요.</p>
+              <p class="why">반복 속에서 규칙을 세우는 결에 맞는 놀이예요.</p>
+            </div>
+            <div class="play">
+              <div class="play-top"><h3>정리 노래 3분</h3><span class="time">3분</span></div>
+              <p>상자에 블록을 넣는 노래를 하나 정해요. 노래가 끝나면 상자를 닫는 것을 규칙으로 삼아요. 같은 노래가 전환 신호가 돼요.</p>
+              <p class="why">말 대신 노래로 다음을 알려 주면 덜 버텨요.</p>
+            </div>
+            <div class="play">
+              <div class="play-top"><h3>이야기 이어 달리기</h3><span class="time">10분</span></div>
+              <p>인형 두 개로 오늘 있었던 일을 재연해요. 아이가 말을 이어 가는 대로 두고, 엄마는 “그다음엔?”만 물어요.</p>
+              <p class="why">하루의 마음을 놀이 속에서 스스로 정리하게 돼요.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="rsec">
+          <h2 class="rh">5. 부모 대화 스크립트</h2>
+          <div class="scripts">
+            <div class="script">
+              <p class="sit">옷을 입지 않고 멈춰 있을 때</p>
+              <ol>
+                <li><b>1</b><span>“옷을 다 입으면 밖에 나가요.”</span></li>
+                <li><b>2</b><span class="wait">(10초 기다려요)</span></li>
+                <li><b>3</b><span>“소매부터 할까, 바지부터 할까?”</span></li>
+              </ol>
+            </div>
+            <div class="script">
+              <p class="sit">놀이를 끝내야 할 때</p>
+              <ol>
+                <li><b>1</b><span>“정리 노래가 끝나면 상자를 닫아요.”</span></li>
+                <li><b>2</b><span class="wait">(노래를 먼저 불러요)</span></li>
+                <li><b>3</b><span>“마지막 블록 하나는 네가 넣어 줄래?”</span></li>
+              </ol>
+            </div>
+            <div class="script">
+              <p class="sit">크게 화를 낼 때</p>
+              <ol>
+                <li><b>1</b><span>“지금 화가 많이 났구나.”</span></li>
+                <li><b>2</b><span class="wait">(진정될 때까지 곁에 있어요)</span></li>
+                <li><b>3</b><span>“다 진정되면 같이 이야기하자.”</span></li>
+              </ol>
+            </div>
+          </div>
+          <p class="fine">이 리포트는 심리교육·양육 코칭을 위한 자료이며, 의학적 진단이나 의료 상담을 대신하지 않아요.</p>
+        </section>
+
+        <div class="report-foot">
+          <button type="button" class="btn ghost" id="pdfBtn">PDF 저장 / 공유 (데모)</button>
+        </div>
+      </article>
+
+      <section class="missions" aria-label="주차별 놀이 미션">
+        <div class="mic-head">
+          <h2 class="h2">주차별 놀이 미션</h2>
+          <span class="mcount" id="missionCount">0 / 8</span>
+        </div>
+        <div class="prog big"><i id="missionBar" style="width:0%"></i></div>
+        <div id="missionList"></div>
+      </section>
+    </section>
+  </main>
+
+  <!-- 상담사 화면 -->
+  <main id="counselorView" hidden>
+    <div id="cList">
+      <div class="page-head">
+        <h1 class="display page-title">상담사 대시보드</h1>
+        <p class="lede">부모님이 남긴 신청서와 진행 상태를 한곳에서 확인해요.</p>
+      </div>
+      <div class="stats" id="cStats"></div>
+      <h2 class="h2">신청자 목록</h2>
+      <div id="cApps" class="apps"></div>
+    </div>
+    <div id="cDetail" hidden></div>
+  </main>
+</div>
+
+<nav id="bottomNav" class="nav" aria-label="주요 화면">
+  <div class="nav-in">
+    <button type="button" data-tab="home" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.2 12 4.8l8 6.4v7.3a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5z"/><path d="M9.5 20v-5.2h5V20"/></svg>
+      <span>홈</span>
+    </button>
+    <button type="button" data-tab="check">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="m8.4 12.3 2.4 2.4 4.8-5"/></svg>
+      <span>무료체크</span>
+    </button>
+    <button type="button" data-tab="form">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4.5" width="14" height="16" rx="2.5"/><path d="M9 9.5h6M9 13h6M9 16.5h3.5"/></svg>
+      <span>진단·신청</span>
+    </button>
+    <button type="button" data-tab="report">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 5.5h6a2 2 0 0 1 2 2v12a1.6 1.6 0 0 0-1.6-1.6H4.5z"/><path d="M19.5 5.5h-6a2 2 0 0 0-2 2v12a1.6 1.6 0 0 1 1.6-1.6h6.4z"/></svg>
+      <span>내리포트</span>
+    </button>
+  </div>
+</nav>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ── 저장소 ── */
+  function makeStore(getBacking){
+    var mem = {}, ok = false, ls = null;
+    try { ls = getBacking(); ls.setItem('__pp','1'); ls.removeItem('__pp'); ok = true; } catch(e){ ok = false; }
+    return {
+      getItem: function(k){ return ok ? ls.getItem(k) : (k in mem ? mem[k] : null); },
+      setItem: function(k,v){ if(ok) ls.setItem(k, String(v)); else mem[k] = String(v); },
+      removeItem: function(k){ if(ok) ls.removeItem(k); else delete mem[k]; },
+      keys: function(){
+        if(!ok) return Object.keys(mem);
+        var out = [];
+        for(var i=0;i<ls.length;i++){ var k = ls.key(i); if(k) out.push(k); }
+        return out;
+      }
+    };
+  }
+  var store = makeStore(function(){ return window.localStorage; });
+  var ss = makeStore(function(){ return window.sessionStorage; });
+  function $(s){ return document.querySelector(s); }
+  function $$(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); }
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];
+    });
+  }
+
+  var toastTimer = null;
+  function showToast(msg){
+    var t = $('#toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2400);
+  }
+
+  /* ── 데이터 ── */
+  var TYPES = {
+    repeat: {
+      name: '반복 탐색형', short: '반복 탐색', line: '같은 놀이도 깊게 파고드는 아이',
+      desc: '아이는 익숙한 놀이를 여러 번 되풀이하며 자기만의 규칙과 순서를 만들어요. 겉보기엔 같은 장면이어도 그 안에서 조금씩 달라지는 것을 스스로 발견하고 있어요. 새로운 것보다 ‘다시 해 보기’에서 힘을 얻는 결이에요.',
+      tipTitle: '3분 다시 쌓기',
+      tip: '블록이나 컵 3~5개를 계단처럼 쌓고, 아이가 무너뜨리면 같은 순서로 다시 쌓아 주세요. “이번엔 몇 개까지 쌓일까?” 한 마디만 건네면 충분해요.'
+    },
+    express: {
+      name: '감정 표현형', short: '감정 표현', line: '이야기와 눈빛으로 마음을 나누는 아이',
+      desc: '아이는 인형과 역할놀이, 이야기 속에서 자기 마음을 풀어내요. 기분이 오르내려도 곁에서 눈을 맞추고 반응해 주면 금방 가라앉거든요. 관계 속에서 안정을 찾는 결이에요.',
+      tipTitle: '3분 인형 목욕 놀이',
+      tip: '인형이 오늘 있었던 일을 말하게 해 보세요. 엄마는 “그랬구나, 기분이 어땠어?”만 되물어 주면 아이가 오늘의 마음을 스스로 꺼내요.'
+    },
+    drive: {
+      name: '주도·승부형', short: '주도·승부', line: '먼저 뛰어들어 해내는 아이',
+      desc: '아이는 몸을 쓰고 겨루는 놀이에서 눈이 반짝여요. 스스로 고르고 밀어붙이는 힘이 커요. 다만 지고 싶지 않은 마음이 앞서면 속도가 빨리 올라가니, ‘졌을 때의 한 박자’를 같이 연습해 주면 좋아요.',
+      tipTitle: '3분 발끝 닿기 놀이',
+      tip: '“하나, 둘, 셋”에 서로 발끝을 살짝 대 보는 놀이예요. 이길 때는 “내가 이겼다!”를 크게, 질 때는 “다음엔 내가!”를 같이 말해 봐요.'
+    },
+    watch: {
+      name: '관찰·신중형', short: '관찰·신중', line: '한참 지켜본 뒤 천천히 다가가는 아이',
+      desc: '아이는 새 장소와 낯선 놀이 앞에서 먼저 눈으로 익혀요. 겁이 많은 게 아니라, 안전을 확인한 뒤 움직이는 방식이에요. 재촉하지 않고 곁에 있어 줄 때 가장 편안해져요.',
+      tipTitle: '3분 상자 속 보물 찾기',
+      tip: '같은 상자에 좋아하는 물건 2개와 새 물건 1개를 넣고, 아이가 먼저 손을 댈 때까지 조용히 기다려 주세요. “이건 뭘까?”는 아이가 물어볼 때 건네요.'
+    }
+  };
+  var TYPE_ORDER = ['repeat','express','drive','watch'];
+
+  var CHECK_QS = [
+    { q:'아이가 새 장난감을 받으면 먼저 무엇을 하나요?', opts:[
+      ['하나를 붙잡고 같은 방법으로 여러 번 가지고 논다','repeat'],
+      ['보여 주고 내 표정을 살피며 같이 놀자고 한다','express'],
+      ['먼저 잡고 자기 방식대로 해 보려 한다','drive'],
+      ['한참 지켜보다가 천천히 손을 댄다','watch']
+    ]},
+    { q:'놀이가 뜻대로 안 될 때 아이는 어떻게 하나요?', opts:[
+      ['같은 방법으로 다시 여러 번 해 본다','repeat'],
+      ['서운함을 말이나 울음으로 보이고, 안아 주면 금방 회복한다','express'],
+      ['더 세게, 더 빨리 하며 이기려 한다','drive'],
+      ['멈추고 다른 놀이를 찾거나 곁을 살핀다','watch']
+    ]},
+    { q:'아이가 가장 오래 붙잡고 노는 놀이는 무엇인가요?', opts:[
+      ['블록 쌓기, 퍼즐, 자동차 굴리기처럼 반복하는 놀이','repeat'],
+      ['역할놀이, 인형, 이야기 만들기','express'],
+      ['뛰어놀기, 경주, 숨바꼭질','drive'],
+      ['그림 그리기, 관찰하기, 혼자 조용히 놀기','watch']
+    ]},
+    { q:'낯선 놀이터나 처음 가는 집에서는요?', opts:[
+      ['익숙한 놀이감이나 하던 놀이를 먼저 찾는다','repeat'],
+      ['내 손을 잡고 표정을 살피며 따라온다','express'],
+      ['먼저 뛰어 들어가 이곳저곳 둘러본다','drive'],
+      ['한참 서서 보고 있다가 천천히 다가간다','watch']
+    ]},
+    { q:'놀이를 끝내고 밥이나 잠으로 넘어갈 때는요?', opts:[
+      ['정해진 순서나 노래가 있으면 잘 넘어간다','repeat'],
+      ['“조금만 더” 하며 마음을 보여 주지만, 예고해 주면 괜찮다','express'],
+      ['끝까지 하겠다고 버티고 밀어붙인다','drive'],
+      ['말없이 손에 든 것을 놓지 않고 기다린다','watch']
+    ]},
+    { q:'아이와 놀아 줄 때 아이가 가장 좋아하는 방식은요?', opts:[
+      ['같은 놀이를 여러 번 같이 해 주면 좋아한다','repeat'],
+      ['이야기와 감정에 크게 반응해 주면 눈이 반짝인다','express'],
+      ['겨뤄 주거나 “와, 대단한데!” 반응을 좋아한다','drive'],
+      ['조용히 곁에 있어 주고 기다려 주면 편안해한다','watch']
+    ]}
+  ];
+
+  var AGES = ['2세','3세','4세','5세','6세','7세 이상'];
+  var GENDERS = ['남아','여아','밝히지 않음'];
+  var CONCERNS = ['잦은 떼쓰기','전환 어려움','감정 조절','또래·형제 관계','스크린 조절','규칙·경계','집중·산만함','자신감·위축'];
+  var PLAYS = ['혼자 오래 반복해요','역할놀이·이야기','몸 쓰는 놀이','블록·퍼즐','그림·만들기','새로운 놀이에 신중','금방 싫증내요','좌절하면 울거나 화내요','부모를 자주 찾아요','규칙을 정하면 좋아해요'];
+
+  var AREAS = [
+    { key:'warm', name:'온정·반응성', short:'온정' },
+    { key:'limit', name:'일관성·한계', short:'일관성' },
+    { key:'care', name:'과보호·불안', short:'과보호' },
+    { key:'burn', name:'양육 스트레스·소진', short:'스트레스' }
+  ];
+  var ITEMS = [
+    { area:'warm', text:'아이가 감정을 드러내면 우선 “그랬구나” 하고 아이의 말이나 표정을 따라가 본다.' },
+    { area:'warm', text:'하루에 한 번 이상, 하던 일을 내려놓고 아이와 온전히 눈을 맞추며 놀아 준다.' },
+    { area:'limit', text:'아이와 미리 정한 규칙(잠자리, 스크린 시간)을 같은 기준으로 지킨다.' },
+    { area:'limit', text:'“안 돼”라고 한 것은 아이가 떼를 써도 그 자리에서 그대로 유지한다.' },
+    { area:'care', text:'아이가 조금 다치거나 실패할 것이 걱정되어 먼저 도와주는 편이다.' },
+    { area:'care', text:'낯선 곳·사람 앞에서 아이가 괜찮은지 계속 확인한다.' },
+    { area:'burn', text:'육아를 하면서 “나는 잘하고 있나” 하는 자책이 자주 든다.' },
+    { area:'burn', text:'최근 한 주 동안 화를 낸 뒤 미안함에, 아이가 잠든 뒤 속상해한 적이 있다.' }
+  ];
+
+  var MISSIONS = [
+    { week:'1주차 · 관찰의 주', items:[['m1','하루 한 번, 하던 일을 멈추고 아이와 3분 놀이하기'],['m2','아이가 놀 때 1분은 말없이 지켜보기']] },
+    { week:'2주차 · 규칙 하나의 주', items:[['m3','잠자리·스크린 중 규칙 하나만 정해 같은 말로 지키기'],['m4','“안 돼” 대신 대안 한 가지를 함께 말하기']] },
+    { week:'3주차 · 기다림의 주', items:[['m5','아이가 어려워할 때 10초 세고 기다려 주기'],['m6','스스로 해낸 일을 구체적으로 칭찬하기']] },
+    { week:'4주차 · 나를 채우는 주', items:[['m7','하루 5분 숨 고르기, 좋아하는 차 한 잔 마시기'],['m8','배우자·지인에게 육아 부탁 하나 하기']] }
+  ];
+
+  var DEMO = [
+    { id:'demo-minjun', demo:true, name:'민준이', age:'5세', gender:'남아', status:'received', note:'',
+      createdAt:new Date(2026,11,22).getTime(),
+      concerns:['전환 어려움','감정 조절'], playTags:['혼자 오래 반복해요','블록·퍼즐'],
+      memo:'옷 입을 때마다 30분씩 떼를 써요. 정리 시간이 특히 힘들어요.',
+      playMemo:'블록을 같은 순서로 다시 쌓다가 무너지면 울고, 다시 하자고 해요.',
+      videoName:'민준이_놀이영상.mp4', sums:{ warm:8, limit:5, care:6, burn:7 }, fb:'' },
+    { id:'demo-seoa', demo:true, name:'서아', age:'4세', gender:'여아', status:'analyzing', note:'질문지 작성 완료',
+      createdAt:new Date(2026,11,22).getTime(),
+      concerns:['또래·형제 관계','자신감·위축'], playTags:['역할놀이·이야기','새로운 놀이에 신중'],
+      memo:'처음 보는 친구 앞에서 한참 말을 안 해요. 인형 놀이는 오래 해요.',
+      playMemo:'인형 두 개로 식당 놀이를 하며 “어서 오세요” 하고 먼저 말을 걸어요.',
+      videoName:'', sums:{ warm:9, limit:4, care:8, burn:8 }, fb:'' },
+    { id:'demo-doyun', demo:true, name:'도윤이', age:'6세', gender:'남아', status:'done', note:'',
+      createdAt:new Date(2026,11,19).getTime(),
+      concerns:['스크린 조절'], playTags:['몸 쓰는 놀이','부모를 자주 찾아요'],
+      memo:'영상을 끌 때마다 크게 화를 내요. 밖에서 뛰어놀 때는 괜찮아요.',
+      playMemo:'공놀이를 하다 지면 공을 던지고, 이기면 다음 판을 하자고 해요.',
+      videoName:'도윤이_공놀이.mp4', sums:{ warm:7, limit:7, care:5, burn:4 }, fb:'공놀이 뒤 바로 영상 끄는 약속을 한 가지로 정해 보세요.' }
+  ];
+
+  var STATUS_PARENT = [['received','접수 대기'],['analyzing','분석 중'],['done','리포트 발급']];
+  var STATUS_COUNSEL = [['received','접수'],['analyzing','분석 중'],['done','발송 완료']];
+  var STAT_LABEL = { received:'분석 대기', analyzing:'분석 중', done:'리포트 발송 완료' };
+  var NEEDS = { 1:'전혀 아니다', 2:'가끔 아니다', 3:'보통이다', 4:'자주 그렇다', 5:'매일 그렇다' };
+
+  /* ── 계산 & 차트 ── */
+  function pctOf(sum){ return Math.max(0, Math.min(100, (sum - 2) / 8 * 100)); }
+  function sumsFromScores(scores){
+    var s = { warm:0, limit:0, care:0, burn:0 };
+    ITEMS.forEach(function(it, i){ s[it.area] += (scores[i] || 0); });
+    return s;
+  }
+  function radarSVG(pcts){
+    var cx = 130, cy = 100, r = 64;
+    var angles = [-90, 0, 90, 180].map(function(d){ return d * Math.PI / 180; });
+    function pt(a, f){ return [ (cx + Math.cos(a) * r * f).toFixed(1), (cy + Math.sin(a) * r * f).toFixed(1) ]; }
+    var s = '<svg viewBox="0 0 260 210" role="img" aria-label="양육태도 4영역 그래프">';
+    [0.25, 0.5, 0.75, 1].forEach(function(f){
+      s += '<polygon points="' + angles.map(function(a){ return pt(a, f).join(','); }).join(' ') + '" fill="none" stroke="#E5DDD0" stroke-width="1"/>';
+    });
+    angles.forEach(function(a){
+      var p = pt(a, 1);
+      s += '<line x1="' + cx + '" y1="' + cy + '" x2="' + p[0] + '" y2="' + p[1] + '" stroke="#E5DDD0" stroke-width="1"/>';
+    });
+    var dp = pcts.map(function(v, i){ return pt(angles[i], Math.max(0.08, v / 100)).join(','); }).join(' ');
+    s += '<polygon points="' + dp + '" fill="rgba(95,116,93,.20)" stroke="#5F745D" stroke-width="2" stroke-linejoin="round"/>';
+    pcts.forEach(function(v, i){
+      var p = pt(angles[i], Math.max(0.08, v / 100));
+      s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="3.4" fill="#5F745D"/>';
+    });
+    var lab = [
+      [cx, cy - r - 12, 'middle'],
+      [cx + r + 10, cy + 4, 'start'],
+      [cx, cy + r + 20, 'middle'],
+      [cx - r - 10, cy + 4, 'end']
+    ];
+    AREAS.forEach(function(a, i){
+      s += '<text x="' + lab[i][0] + '" y="' + lab[i][1] + '" text-anchor="' + lab[i][2] + '" font-size="11.5" fill="#665B52" font-family="Pretendard,sans-serif">' + a.short + '</text>';
+    });
+    s += '</svg>';
+    return s;
+  }
+  function hintFor(area, sum){
+    var low = sum <= 5, high = sum >= 8;
+    if(area === 'warm') return high ? '아이의 감정을 읽고 반응하는 바탕이 이미 좋아요. 경계와 일관성으로 넓혀 가 보세요.' : low ? '아이의 감정에 먼저 이름을 붙여 주는 한 문장을 연습해 보세요.' : '반응은 잘 되고 있어요. 하루 한 번의 눈 맞춤 놀이로 충분해요.';
+    if(area === 'limit') return high ? '예측 가능한 기준이 있어요. 과보호·스트레스 영역을 함께 살펴보세요.' : low ? '규칙이 상황마다 달라지기 쉬워요. 규칙 하나만 정해 2주 실험해 보세요.' : '기준이 잡혀 가고 있어요. 한 가지 규칙을 같은 말로 반복해 보세요.';
+    if(area === 'care') return high ? '걱정이 먼저 앞서요. 아이가 스스로 해 볼 10초를 남겨 두세요.' : low ? '도전을 격려하는 편이에요. 작은 성공을 짚어 칭찬해 주세요.' : '적당한 거리예요. 아이가 먼저 손을 댈 때까지 한 박자 기다려 보세요.';
+    return high ? '나를 채우는 시간이 먼저 필요해요. 부담을 하나 줄여 보세요.' : low ? '여유가 있어 좋은 상태예요. 지금 루틴을 잘 유지해 주세요.' : '괜찮은 편이에요. 하루 5분 숨 고르기로 여유를 지켜 보세요.';
+  }
+  function chartBlock(sums, withHints){
+    var pcts = AREAS.map(function(a){ return pctOf(sums[a.key]); });
+    var h = '<div class="chart">' + radarSVG(pcts) + '</div><div class="chart-rows">';
+    AREAS.forEach(function(a, i){
+      h += '<div class="bar-row"><span class="bname">' + a.short + '</span><span class="btrack"><i style="width:' + pcts[i].toFixed(1) + '%"></i></span><span class="bval">' + sums[a.key] + '/10</span></div>';
+    });
+    h += '</div>';
+    if(withHints){
+      h += '<div class="hints">';
+      AREAS.forEach(function(a){ h += '<p class="hint"><b>' + a.name + '</b>' + hintFor(a.key, sums[a.key]) + '</p>'; });
+      h += '</div>';
+    }
+    return h;
+  }
+  function priorityArea(sums){
+    if(sums.burn >= 8) return AREAS[3];
+    var cand = [AREAS[0], AREAS[1], AREAS[2]].sort(function(a, b){ return sums[a.key] - sums[b.key]; });
+    return cand[0];
+  }
+  function timelineHTML(status){
+    var idx = 0;
+    STATUS_PARENT.forEach(function(s, i){ if(s[0] === status) idx = i; });
+    return '<div class="timeline">' + STATUS_PARENT.map(function(s, i){
+      return '<div class="tl-step' + (i <= idx ? ' reached' : '') + '"><span class="tl-dot"></span>' + s[1] + '</div>';
+    }).join('') + '</div>';
+  }
+
+  /* ── 저장 데이터 읽기 ── */
+  function getCheck(){
+    try { return JSON.parse(store.getItem('pp_check') || 'null'); } catch(e){ return null; }
+  }
+  function storedApps(){
+    return store.keys().filter(function(k){ return k.indexOf('pp_app_') === 0; }).map(function(k){
+      try { return JSON.parse(store.getItem(k)); } catch(e){ return null; }
+    }).filter(Boolean).sort(function(a, b){ return b.createdAt - a.createdAt; });
+  }
+  function latestApp(){ var l = storedApps(); return l.length ? l[0] : null; }
+  function statusOf(app){ return store.getItem('pp_status_' + app.id) || app.status || 'received'; }
+  function fbOf(app){ var v = store.getItem('pp_fb_' + app.id); return v == null ? (app.fb || '') : v; }
+  function allApplicants(){
+    var stored = storedApps().map(function(a){ a.stored = true; return a; });
+    return stored.concat(DEMO);
+  }
+  function fmtDate(v){ var d = new Date(v); return (d.getMonth() + 1) + '.' + d.getDate(); }
+
+  /* ── 화면 전환 ── */
+  var curTab = 'home';
+  var curView = 'parent';
+  try {
+    curTab = ss.getItem('pp_tab') || 'home';
+    curView = ss.getItem('pp_view') || 'parent';
+  } catch(e){}
+  if(['home','check','form','report'].indexOf(curTab) < 0) curTab = 'home';
+  if(['parent','counselor'].indexOf(curView) < 0) curView = 'parent';
+
+  function switchTab(name, skipScroll){
+    curTab = name;
+    try { ss.setItem('pp_tab', name); } catch(e){}
+    $$('#parentView .tab-panel').forEach(function(p){ p.hidden = p.id !== 'tab-' + name; });
+    $$('#bottomNav button').forEach(function(b){
+      if(b.getAttribute('data-tab') === name) b.setAttribute('aria-current', 'page');
+      else b.removeAttribute('aria-current');
+    });
+    if(name === 'home') renderHomeMine();
+    if(name === 'check') renderCheck();
+    if(name === 'form') renderLatestApp();
+    if(name === 'report'){ renderReportMine(); renderMissions(); }
+    if(!skipScroll) window.scrollTo(0, 0);
+  }
+
+  function setView(v){
+    curView = v;
+    try { ss.setItem('pp_view', v); } catch(e){}
+    var isC = v === 'counselor';
+    $('#parentView').hidden = isC;
+    $('#counselorView').hidden = !isC;
+    $('#bottomNav').hidden = isC;
+    $('#btnViewParent').setAttribute('aria-selected', String(!isC));
+    $('#btnViewCounselor').setAttribute('aria-selected', String(isC));
+    if(isC){ showCounselorList(); }
+    else { switchTab(curTab); }
+    window.scrollTo(0, 0);
+  }
+
+  function handleGo(go){
+    if(go === 'check'){ switchTab('check'); return; }
+    if(go === 'report'){ switchTab('report'); return; }
+    if(go === 'form' || go === 'form3'){
+      $('#formDone').hidden = true;
+      $('#formBody').hidden = false;
+      $('#stepper').hidden = false;
+      showFormStep(go === 'form3' ? 3 : 1);
+      switchTab('form');
+      if(go === 'form3'){ window.scrollTo(0, 0); }
+      return;
+    }
+  }
+
+  /* ── 홈 ── */
+  function renderHomeMine(){
+    var el = $('#homeMine');
+    var parts = [];
+    var chk = getCheck();
+    if(chk && TYPES[chk.type]){
+      parts.push('<button type="button" class="mine-row" data-go="check"><span>무료 체크</span><b>' + TYPES[chk.type].name + '</b></button>');
+    }
+    var app = latestApp();
+    if(app){
+      parts.push('<button type="button" class="mine-row" data-go="report"><span>최근 신청</span><b>' + esc(app.name) + ' · ' + STATUS_PARENT.filter(function(s){ return s[0] === statusOf(app); })[0][1] + '</b></button>');
+    }
+    el.innerHTML = parts.join('');
+    el.hidden = parts.length === 0;
+  }
+
+  /* ── 무료 체크 ── */
+  var checkDraft = { idx:0, answers:[null,null,null,null,null,null], active:false };
+
+  function startQuiz(){
+    checkDraft = { idx:0, answers:[null,null,null,null,null,null], active:true };
+    renderCheck();
+    window.scrollTo(0, 0);
+  }
+
+  function renderCheck(){
+    var root = $('#checkRoot');
+    var saved = getCheck();
+    if(!checkDraft.active && saved && TYPES[saved.type]){
+      root.innerHTML = resultHTML(saved);
+      var rb = $('#retakeBtn');
+      if(rb) rb.addEventListener('click', startQuiz);
+      return;
+    }
+    var i = checkDraft.idx;
+    var q = CHECK_QS[i];
+    var chosen = checkDraft.answers[i];
+    var html = '<div class="quiz-head"><span class="quiz-count">' + (i + 1) + ' / 6</span><div class="prog"><i style="width:' + Math.round((i) / 6 * 100) + '%"></i></div></div>';
+    html += '<h1 class="q-title">' + q.q + '</h1>';
+    html += '<p class="q-help">가장 가까운 것 하나를 골라 주세요. 정답은 없어요.</p>';
+    html += '<div class="opts">';
+    q.opts.forEach(function(o, k){
+      html += '<button type="button" class="opt' + (chosen === k ? ' on' : '') + '" data-k="' + k + '"><span>' + o[0] + '</span><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></button>';
+    });
+    html += '</div>';
+    html += '<div class="quiz-foot"><button type="button" class="link" id="qBack"' + (i === 0 ? ' disabled' : '') + '>← 이전 질문</button><button type="button" class="link" id="qReset">처음부터</button></div>';
+    root.innerHTML = html;
+
+    $$('#checkRoot .opt').forEach(function(b){
+      b.addEventListener('click', function(){ pickOpt(parseInt(b.getAttribute('data-k'), 10)); });
+    });
+    var qb = $('#qBack');
+    if(qb) qb.addEventListener('click', function(){ if(checkDraft.idx > 0){ checkDraft.idx--; renderCheck(); window.scrollTo(0, 0); } });
+    var qr = $('#qReset');
+    if(qr) qr.addEventListener('click', startQuiz);
+  }
+
+  var pickLock = false;
+  function pickOpt(k){
+    if(pickLock) return;
+    pickLock = true;
+    checkDraft.answers[checkDraft.idx] = k;
+    $$('#checkRoot .opt').forEach(function(b, n){ b.classList.toggle('on', n === k); });
+    setTimeout(function(){
+      pickLock = false;
+      if(checkDraft.idx < CHECK_QS.length - 1){
+        checkDraft.idx++;
+        renderCheck();
+        window.scrollTo(0, 0);
+      } else {
+        var counts = { repeat:0, express:0, drive:0, watch:0 };
+        checkDraft.answers.forEach(function(a, qi){
+          if(a == null) return;
+          var t = CHECK_QS[qi].opts[a][1];
+          counts[t]++;
+        });
+        var best = TYPE_ORDER[0];
+        TYPE_ORDER.forEach(function(t){ if(counts[t] > counts[best]) best = t; });
+        var res = { type:best, counts:counts, ts:Date.now() };
+        store.setItem('pp_check', JSON.stringify(res));
+        checkDraft.active = false;
+        renderCheck();
+        window.scrollTo(0, 0);
+      }
+    }, 210);
+  }
+
+  function resultHTML(res){
+    var t = TYPES[res.type];
+    var h = '';
+    h += '<p class="kicker">무료 체크 결과</p>';
+    h += '<h1 class="display result-type">' + t.name + '</h1>';
+    h += '<p class="result-line">' + t.line + '</p>';
+    h += '<p class="result-desc">' + t.desc + '</p>';
+    h += '<div class="res-block">';
+    h += '<div class="card"><h2 class="card-title">우리 아이의 네 가지 결</h2>';
+    TYPE_ORDER.forEach(function(k){
+      var c = res.counts[k] || 0;
+      var w = Math.round(c / 6 * 100);
+      h += '<div class="bar-row' + (k === res.type ? ' top' : '') + '"><span class="bname">' + TYPES[k].short + '</span><span class="btrack"><i style="width:' + Math.max(w, 6) + '%"></i></span><span class="bval">' + c + '/6</span></div>';
+    });
+    h += '<p class="fine">가장 많은 결이 아이의 기본 놀이 성향이에요. 한 가지로만 나타나지 않는 게 자연스러워요.</p></div>';
+    h += '<div class="card tip-card"><p class="tip-k">오늘 해 볼 3분 놀이</p><h2 class="tip-title">' + t.tipTitle + '</h2><p class="tip-body">' + t.tip + '</p></div>';
+    h += '</div>';
+    h += '<div class="stack"><button type="button" class="btn" data-go="form">사전 질문지·1:1 리포트 이어서 진행하기</button><button type="button" class="btn ghost" id="retakeBtn">다시 체크하기</button></div>';
+    h += '<p class="fine">무료 자가 체크는 의학적 진단이 아니며, 아이의 놀이 결을 이해하기 위한 참고 자료예요.</p>';
+    return h;
+  }
+
+  /* ── 사전 질문지 ── */
+  var form = {
+    step: 1, name:'', age:'', gender:'', concerns:{}, memo:'', agree:false,
+    playTags:{}, playMemo:'', videoName:'', scores:[null,null,null,null,null,null,null,null]
+  };
+
+  function chipHTML(label, val, on, pressed){
+    return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-val="' + esc(val) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(label) + '</button>';
+  }
+  function initChips(){
+    var ageEl = $('#ageChips');
+    ageEl.innerHTML = AGES.map(function(a){ return chipHTML(a, a, form.age === a); }).join('');
+    ageEl.addEventListener('click', function(e){
+      var b = e.target.closest('.chip'); if(!b) return;
+      form.age = (form.age === b.getAttribute('data-val')) ? '' : b.getAttribute('data-val');
+      $$('#ageChips .chip').forEach(function(c){ var on = c.getAttribute('data-val') === form.age; c.classList.toggle('on', on); c.setAttribute('aria-pressed', String(on)); });
+    });
+    var gEl = $('#genderChips');
+    gEl.innerHTML = GENDERS.map(function(g){ return chipHTML(g, g, form.gender === g); }).join('');
+    gEl.addEventListener('click', function(e){
+      var b = e.target.closest('.chip'); if(!b) return;
+      form.gender = (form.gender === b.getAttribute('data-val')) ? '' : b.getAttribute('data-val');
+      $$('#genderChips .chip').forEach(function(c){ var on = c.getAttribute('data-val') === form.gender; c.classList.toggle('on', on); c.setAttribute('aria-pressed', String(on)); });
+    });
+    var cEl = $('#concernChips');
+    cEl.innerHTML = CONCERNS.map(function(c){ return chipHTML(c, c, !!form.concerns[c]); }).join('');
+    cEl.addEventListener('click', function(e){
+      var b = e.target.closest('.chip'); if(!b) return;
+      var v = b.getAttribute('data-val');
+      if(form.concerns[v]) delete form.concerns[v]; else form.concerns[v] = 1;
+      var on = !!form.concerns[v]; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
+      $('#s1Err').hidden = true;
+    });
+    var pEl = $('#playChips');
+    pEl.innerHTML = PLAYS.map(function(p){ return chipHTML(p, p, !!form.playTags[p]); }).join('');
+    pEl.addEventListener('click', function(e){
+      var b = e.target.closest('.chip'); if(!b) return;
+      var v = b.getAttribute('data-val');
+      if(form.playTags[v]) delete form.playTags[v]; else form.playTags[v] = 1;
+      var on = !!form.playTags[v]; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
+      $('#s2Err').hidden = true;
+    });
+  }
+
+  function initScale(){
+    var el = $('#scaleItems');
+    el.innerHTML = ITEMS.map(function(it, i){
+      var areaName = AREAS.filter(function(a){ return a.key === it.area; })[0].name;
+      var btns = '';
+      for(var n = 1; n <= 5; n++){
+        btns += '<button type="button" data-i="' + i + '" data-n="' + n + '" aria-label="' + NEEDS[n] + ' ' + n + '점" aria-pressed="false">' + n + '</button>';
+      }
+      return '<div class="scale-item" data-i="' + i + '"><p class="scale-area">' + areaName + '</p><p class="scale-q">' + it.text + '</p><div class="scale-btns">' + btns + '</div></div>';
+    }).join('');
+    el.addEventListener('click', function(e){
+      var b = e.target.closest('button[data-n]'); if(!b) return;
+      var i = parseInt(b.getAttribute('data-i'), 10), n = parseInt(b.getAttribute('data-n'), 10);
+      form.scores[i] = n;
+      $$('#scaleItems .scale-btns button[data-i="' + i + '"]').forEach(function(x){
+        var on = parseInt(x.getAttribute('data-n'), 10) === n;
+        x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on));
+      });
+      updateScaleState();
+    });
+  }
+  function updateScaleState(){
+    var done = form.scores.filter(function(s){ return s != null; }).length;
+    $('#scaleCount').textContent = '8문항 중 ' + done + '문항 응답';
+    $('#s1Next').disabled = false;
+    $('#s3Submit').disabled = done < 8;
+  }
+
+  function showFormStep(n){
+    form.step = n;
+    $$('#formBody .fstep').forEach(function(s){ s.hidden = parseInt(s.getAttribute('data-step'), 10) !== n; });
+    $$('#stepper li').forEach(function(li){
+      var s = parseInt(li.getAttribute('data-s'), 10);
+      li.classList.toggle('cur', s === n);
+      li.classList.toggle('done', s < n);
+    });
+    window.scrollTo(0, 0);
+  }
+
+  function renderLatestApp(){
+    var el = $('#latestApp');
+    var app = latestApp();
+    if(!app || !$('#formDone').hidden){ el.hidden = true; return; }
+    var st = statusOf(app);
+    el.innerHTML = '<h2 class="card-title">최근 신청 · ' + esc(app.name) + (app.age ? ' (' + esc(app.age) + ')' : '') + '</h2>' + timelineHTML(st) +
+      '<button type="button" class="link" data-go="report" style="padding-left:0">리포트 화면에서 보기 →</button>';
+    el.hidden = false;
+  }
+
+  function submitForm(){
+    if(form.scores.some(function(s){ return s == null; })) return;
+    var id = 'u' + Date.now();
+    var name = (form.name || '').trim() || '우리 아이';
+    var sums = sumsFromScores(form.scores);
+    var app = {
+      id: id, demo: false, name: name, age: form.age || '나이 미기재', gender: form.gender || '',
+      concerns: Object.keys(form.concerns), memo: (form.memo || '').trim(),
+      playTags: Object.keys(form.playTags), playMemo: (form.playMemo || '').trim(),
+      videoName: form.videoName || '', scores: form.scores.slice(), sums: sums,
+      createdAt: Date.now()
+    };
+    store.setItem('pp_app_' + id, JSON.stringify(app));
+    store.setItem('pp_status_' + id, 'received');
+
+    var pa = priorityArea(sums);
+    $('#doneWho').textContent = app.name + (form.age ? ' · ' + form.age : '') + ' 신청이 저장되었어요. 상담사 확인 뒤 리포트가 발급돼요.';
+    $('#doneChart').innerHTML = '<p class="prio">이번 달 먼저 함께 볼 영역 · <b>' + pa.name + '</b></p>' + chartBlock(sums, true);
+    $('#doneTimeline').innerHTML = timelineHTML('received');
+    $('#formBody').hidden = true;
+    $('#stepper').hidden = true;
+    $('#latestApp').hidden = true;
+    $('#formDone').hidden = false;
+    window.scrollTo(0, 0);
+    showToast('신청서가 접수되었어요. 상담사 화면 목록 맨 위에 추가됐어요.');
+  }
+
+  function resetForm(){
+    form = { step:1, name:'', age:'', gender:'', concerns:{}, memo:'', agree:false,
+      playTags:{}, playMemo:'', videoName:'', scores:[null,null,null,null,null,null,null,null] };
+    $('#fName').value = ''; $('#fMemo').value = ''; $('#fPlayMemo').value = ''; $('#fAgree').checked = false;
+    $('#videoName').textContent = '실서비스에서는 1~3분 영상 링크로 제출해요. 이 화면은 시연용이라 기기에 있는 파일을 고르기만 해요.';
+    $('#fVideo').value = '';
+    $('#s1Err').hidden = true; $('#s2Err').hidden = true;
+    initChips();
+    initScale();
+    $$('#scaleItems .scale-btns button').forEach(function(b){ b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); });
+    updateScaleState();
+    $('#formDone').hidden = true;
+    $('#formBody').hidden = false;
+    $('#stepper').hidden = false;
+    showFormStep(1);
+    renderLatestApp();
+    $('#formBody').scrollIntoView({ block:'start' });
+  }
+
+  /* ── 리포트 & 미션 ── */
+  function renderReportMine(){
+    var el = $('#reportMine');
+    var app = latestApp();
+    if(!app){ el.hidden = true; el.innerHTML = ''; return; }
+    var st = statusOf(app);
+    el.innerHTML = '<div class="card mini-status"><h2 class="card-title">내 신청 현황 · ' + esc(app.name) + (app.age ? ' (' + esc(app.age) + ')' : '') + '</h2>' + timelineHTML(st) +
+      '<p class="fine" style="margin-top:4px">' + (st === 'done' ? '리포트가 발급됐어요. 아래 샘플에서 형식을 미리 볼 수 있어요.' : '상담사가 신청서를 확인하고 있어요. 발급되면 이 화면에 표시돼요.') + '</p></div>';
+    el.hidden = false;
+  }
+
+  function renderSampleChart(){
+    $('#sampleChart').innerHTML = chartBlock({ warm:8, limit:5, care:7, burn:6 }, false);
+  }
+
+  function renderMissions(){
+    var list = $('#missionList');
+    var total = 0, done = 0;
+    var html = '';
+    MISSIONS.forEach(function(g){
+      html += '<p class="week">' + g.week + '</p>';
+      g.items.forEach(function(it){
+        total++;
+        var on = store.getItem('pp_mission_' + it[0]) === '1';
+        if(on) done++;
+        html += '<button type="button" class="mission" role="checkbox" aria-checked="' + (on ? 'true' : 'false') + '" data-m="' + it[0] + '"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="mtext">' + it[1] + '</span></button>';
+      });
+    });
+    list.innerHTML = html;
+    $('#missionCount').textContent = done + ' / ' + total;
+    $('#missionBar').style.width = Math.round(done / total * 100) + '%';
+  }
+
+  /* ── 상담사 화면 ── */
+  var curApplicantId = null;
+
+  function showCounselorList(){
+    curApplicantId = null;
+    $('#cDetail').hidden = true;
+    $('#cList').hidden = false;
+    renderCounselorList();
+  }
+
+  function renderCounselorList(){
+    var all = allApplicants();
+    var cnt = { received:0, analyzing:0, done:0 };
+    all.forEach(function(a){ var st = statusOf(a); if(cnt[st] != null) cnt[st]++; });
+    $('#cStats').innerHTML =
+      '<div class="stat"><b>' + cnt.received + '</b><span>접수 대기</span></div>' +
+      '<div class="stat"><b>' + cnt.analyzing + '</b><span>분석 중</span></div>' +
+      '<div class="stat"><b>' + cnt.done + '</b><span>발송 완료</span></div>';
+
+    $('#cApps').innerHTML = all.map(function(a){
+      var st = statusOf(a);
+      var tags = (a.concerns || []).slice(0, 3).join(' · ') || '고민 메모 없음';
+      var meta = [];
+      if(a.stored) meta.push('방금 접수');
+      if(a.note) meta.push(a.note);
+      meta.push(fmtDate(a.createdAt) + ' 접수');
+      return '<button type="button" class="applicant" data-id="' + esc(a.id) + '">' +
+        '<div class="ap-top"><span class="ap-name">' + esc(a.name) + '<span class="ap-age">' + esc(a.age) + (a.gender ? ' · ' + esc(a.gender) : '') + '</span></span><span class="pill ' + st + '">' + STAT_LABEL[st] + '</span></div>' +
+        '<p class="ap-tags">' + esc(tags) + '</p>' +
+        '<p class="ap-meta">' + esc(meta.join(' · ')) + '</p>' +
+      '</button>';
+    }).join('');
+  }
+
+  function findApplicant(id){
+    var all = allApplicants();
+    for(var i = 0; i < all.length; i++){ if(all[i].id === id) return all[i]; }
+    return null;
+  }
+
+  function openApplicant(id, fbDraft){
+    var app = findApplicant(id);
+    if(!app) return;
+    curApplicantId = id;
+    var st = statusOf(app);
+    var sums = app.sums || sumsFromScores(app.scores || []);
+    var fb = fbDraft != null ? fbDraft : fbOf(app);
+    var pa = priorityArea(sums);
+
+    var html = '';
+    html += '<button type="button" class="dback" id="dBack">← 신청자 목록</button>';
+    html += '<div class="dhead"><h1 class="display">' + esc(app.name) + ' <span style="font-size:15px;font-family:var(--sans);font-weight:600;color:var(--quiet)">' + esc(app.age) + (app.gender ? ' · ' + esc(app.gender) : '') + '</span></h1><span class="pill ' + st + '">' + STAT_LABEL[st] + '</span></div>';
+    html += '<p class="dmeta">' + (app.stored ? '방금 접수 · ' : '데모 신청 · ') + fmtDate(app.createdAt) + ' 접수 · 신청 번호 ' + esc(app.id) + '</p>';
+
+    html += '<div class="dblock"><p class="dlabel">양육태도 4영역</p><div class="card"><p class="prio">이번 달 먼저 함께 볼 영역 · <b>' + pa.name + '</b></p>' + chartBlock(sums, false) + '</div></div>';
+
+    html += '<div class="dblock"><p class="dlabel">주 고민</p><div class="tagrow">' + ((app.concerns && app.concerns.length) ? app.concerns.map(function(c){ return '<span class="tag">' + esc(c) + '</span>'; }).join('') : '<span class="tag">없음</span>') + '</div>';
+    html += '<div class="dtext' + (app.memo ? '' : ' empty') + '">' + (app.memo ? esc(app.memo) : '남긴 메모가 없어요.') + '</div></div>';
+
+    html += '<div class="dblock"><p class="dlabel">놀이 장면</p><div class="tagrow">' + ((app.playTags && app.playTags.length) ? app.playTags.map(function(t){ return '<span class="tag">' + esc(t) + '</span>'; }).join('') : '<span class="tag">없음</span>') + '</div>';
+    html += '<div class="dtext' + (app.playMemo ? '' : ' empty') + '">' + (app.playMemo ? esc(app.playMemo) : '놀이 장면 메모가 없어요.') + '</div>';
+    html += '<p class="fine">놀이 영상 · ' + (app.videoName ? esc(app.videoName) : '첨부 없음') + '</p></div>';
+
+    html += '<div class="dblock"><p class="dlabel">리포트 승인 · 상태 변경</p><div class="status-btns">' +
+      STATUS_COUNSEL.map(function(s){ return '<button type="button" data-st="' + s[0] + '"' + (st === s[0] ? ' class="cur" aria-pressed="true"' : ' aria-pressed="false"') + '>' + s[1] + '</button>'; }).join('') +
+      '</div></div>';
+
+    html += '<div class="dblock"><p class="dlabel">한 줄 피드백 메모</p><div class="fb-row">' +
+      '<textarea class="memo-input" id="fbInput" rows="3" placeholder="리포트에 담을 한 줄 피드백을 적어 두세요 (시연용)">' + esc(fb) + '</textarea>' +
+      '<button type="button" class="btn" id="fbSave">메모 저장</button></div></div>';
+
+    $('#cDetail').innerHTML = html;
+    $('#cList').hidden = true;
+    $('#cDetail').hidden = false;
+    window.scrollTo(0, 0);
+  }
+
+  /* ── 이벤트 연결 ── */
+  document.addEventListener('click', function(e){
+    var go = e.target.closest('[data-go]');
+    if(go){ handleGo(go.getAttribute('data-go')); return; }
+    var tab = e.target.closest('#bottomNav button[data-tab]');
+    if(tab){ switchTab(tab.getAttribute('data-tab')); return; }
+    var ap = e.target.closest('#cApps .applicant');
+    if(ap){ openApplicant(ap.getAttribute('data-id')); return; }
+    if(e.target.closest('#dBack')){ showCounselorList(); return; }
+    var stBtn = e.target.closest('#cDetail .status-btns button[data-st]');
+    if(stBtn && curApplicantId){
+      var draft = $('#fbInput') ? $('#fbInput').value : '';
+      var newSt = stBtn.getAttribute('data-st');
+      store.setItem('pp_status_' + curApplicantId, newSt);
+      openApplicant(curApplicantId, draft);
+      showToast('상태를 ‘' + stBtn.textContent + '’로 바꿨어요.');
+      return;
+    }
+    if(e.target.closest('#fbSave') && curApplicantId){
+      var v = $('#fbInput').value.trim();
+      store.setItem('pp_fb_' + curApplicantId, v);
+      showToast(v ? '피드백 메모를 저장했어요.' : '피드백 메모를 비웠어요.');
+      return;
+    }
+    var m = e.target.closest('#missionList .mission');
+    if(m){
+      var key = 'pp_mission_' + m.getAttribute('data-m');
+      var on = m.getAttribute('aria-checked') !== 'true';
+      if(on) store.setItem(key, '1'); else store.removeItem(key);
+      renderMissions();
+      return;
+    }
+  });
+
+  $('#btnViewParent').addEventListener('click', function(){ if(curView !== 'parent') setView('parent'); });
+  $('#btnViewCounselor').addEventListener('click', function(){ if(curView !== 'counselor') setView('counselor'); });
+  $('#homeCta').addEventListener('click', function(){ switchTab('check'); });
+
+  $('#fName').addEventListener('input', function(){ form.name = this.value; $('#s1Err').hidden = true; });
+  $('#fMemo').addEventListener('input', function(){ form.memo = this.value; });
+  $('#fAgree').addEventListener('change', function(){ form.agree = this.checked; $('#s1Err').hidden = true; });
+  $('#fPlayMemo').addEventListener('input', function(){ form.playMemo = this.value; });
+  $('#fVideo').addEventListener('change', function(){
+    form.videoName = this.files && this.files[0] ? this.files[0].name : '';
+    $('#videoName').textContent = form.videoName ? ('선택한 파일 · ' + form.videoName + ' (시연용이라 저장되지 않아요)') : '실서비스에서는 1~3분 영상 링크로 제출해요. 이 화면은 시연용이라 기기에 있는 파일을 고르기만 해요.';
+  });
+
+  $('#s1Next').addEventListener('click', function(){
+    form.name = $('#fName').value; form.memo = $('#fMemo').value; form.agree = $('#fAgree').checked;
+    if(!form.name.trim() || Object.keys(form.concerns).length === 0 || !form.agree){
+      $('#s1Err').hidden = false;
+      return;
+    }
+    $('#s1Err').hidden = true;
+    showFormStep(2);
+  });
+  $('#s2Next').addEventListener('click', function(){
+    form.playMemo = $('#fPlayMemo').value;
+    if(Object.keys(form.playTags).length === 0){
+      $('#s2Err').hidden = false;
+      return;
+    }
+    $('#s2Err').hidden = true;
+    showFormStep(3);
+  });
+  $$('#formBody [data-back]').forEach(function(b){
+    b.addEventListener('click', function(){ showFormStep(parseInt(b.getAttribute('data-back'), 10)); });
+  });
+  $('#s3Submit').addEventListener('click', submitForm);
+  $('#doneToReport').addEventListener('click', function(){ switchTab('report'); });
+  $('#newApp').addEventListener('click', resetForm);
+  $('#pdfBtn').addEventListener('click', function(){
+    showToast('데모 화면이에요. 실서비스에서는 리포트를 PDF로 저장하거나 공유할 수 있어요.');
+  });
+
+  /* ── 시작 ── */
+  initChips();
+  initScale();
+  updateScaleState();
+  renderSampleChart();
+  renderMissions();
+  renderHomeMine();
+
+  if(curView === 'counselor') setView('counselor');
+  else { $('#counselorView').hidden = true; switchTab(curTab, true); }
+})();
+</script>
+<script>
+  /* PWA 서비스 워커 — 네트워크 우선, 오프라인일 때만 캐시 사용 */
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('./sw.js').catch(function(){ /* 등록 실패해도 화면은 그대로 동작 */ });
+    });
+  }
+</script>
+</body>
+</html>
