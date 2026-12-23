@@ -171,6 +171,14 @@ function str_(v, max) {
   return s;
 }
 
+/** 날짜 칸 값 → 'yyyy-MM-dd HH:mm:ss' (시트가 날짜로 바꿔 저장한 Date도 KST 문자열로 되돌린다) */
+function tsStr_(v) {
+  if (Object.prototype.toString.call(v) === '[object Date]' && !isNaN(v.getTime())) {
+    return Utilities.formatDate(v, TZ, 'yyyy-MM-dd HH:mm:ss');
+  }
+  return str_(v, 40);
+}
+
 function listStr_(v, max) {
   if (Array.isArray(v)) {
     return v.map(function (x) { return str_(x, 60); }).filter(Boolean).join(', ').substring(0, max || 300);
@@ -435,8 +443,8 @@ function apiCheckStatus_(req) {
             childName: str_(row[idx['아이호칭']], 30),
             status: STATUSES.indexOf(String(row[idx['상태']])) >= 0 ? String(row[idx['상태']]) : 'received',
             feedback: str_(row[idx['상담사피드백']], 2000),
-            updatedAt: str_(row[idx['업데이트일시']], 40),
-            createdAt: str_(row[idx['접수일시']], 40),
+            updatedAt: tsStr_(row[idx['업데이트일시']]),
+            createdAt: tsStr_(row[idx['접수일시']]),
             scores: {
               warm: scoreNum_(row[idx['온정점수']]),
               limit: scoreNum_(row[idx['일관성점수']]),
@@ -533,7 +541,7 @@ function rowToApp_(row, idx) {
   return {
     appId: str_(row[idx['접수ID']], 40),
     lookupCode: str_(row[idx['조회코드']], 10),
-    createdAt: str_(row[idx['접수일시']], 40),
+    createdAt: tsStr_(row[idx['접수일시']]),
     childName: str_(row[idx['아이호칭']], 30),
     age: str_(row[idx['나이']], 20),
     gender: str_(row[idx['성별']], 20),
@@ -551,7 +559,7 @@ function rowToApp_(row, idx) {
     checkType: str_(row[idx['무료체크유형']], 40),
     status: STATUSES.indexOf(String(row[idx['상태']])) >= 0 ? String(row[idx['상태']]) : 'received',
     feedback: str_(row[idx['상담사피드백']], 2000),
-    updatedAt: str_(row[idx['업데이트일시']], 40)
+    updatedAt: tsStr_(row[idx['업데이트일시']])
   };
 }
 

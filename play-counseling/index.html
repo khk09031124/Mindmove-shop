@@ -796,7 +796,7 @@
   /* ── 연동 설정 (Google Sheets + Apps Script) ── */
   // Apps Script 웹 앱(/exec) 주소. 비우면 '연동 전 데모 모드'(이 기기 localStorage 저장)로 동작해요.
   // 상담사 설정(⚙)에서 붙여넣은 주소가 있으면 그 값이 이 상수보다 우선해요.
-  var DEFAULT_API_URL = '';
+  var DEFAULT_API_URL = 'https://script.google.com/macros/s/AKfycbxD-Gl93PivkmlWrNSfV-gMacxIdCxuQo3TNipg8IPX5QlGstyU_WCNtGtlqTsKVEGU/exec';
   // 상담사 설정의 'Google 시트 바로가기' 링크 (본인 전용 시트 — 권한 없는 사람은 열 수 없어요)
   var DB_SHEET_URL = 'https://docs.google.com/spreadsheets/d/1s9cJMno-lA0WX-7tKw6fazHbNnCn21dYKNQF0j5cn5A/edit';
 
@@ -1137,8 +1137,8 @@
   }
   function fmtDate(v){
     if(typeof v === 'string'){
-      var m = v.match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/);
-      if(m) return parseInt(m[2], 10) + '.' + parseInt(m[3], 10) + ' ' + m[4] + ':' + m[5];
+      var m = v.match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{1,2}):(\d{2})/);
+      if(m) return parseInt(m[2], 10) + '.' + parseInt(m[3], 10) + ' ' + (m[4].length < 2 ? '0' + m[4] : m[4]) + ':' + m[5];
       return v;
     }
     var d = new Date(v); return (d.getMonth() + 1) + '.' + d.getDate();
