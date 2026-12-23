@@ -1,7 +1,7 @@
 /* 숨결샘 놀이·부모상담 PWA — app-shell service worker
    전략: network-first, 실패(오프라인)할 때만 캐시로 받쳐 줌.
    새 버전을 올리면 install에서 바로 skipWaiting, activate에서 clients.claim. */
-const CACHE = 'play-counseling-v1';
+const CACHE = 'play-counseling-v2';
 const SHELL = [
   './',
   './index.html',

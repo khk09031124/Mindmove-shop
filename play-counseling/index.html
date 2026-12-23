@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#FAF7F2">
-<title>숨결샘 놀이·부모상담</title>
+<title>숨결샘 놀이•부모상담</title>
 <meta name="description" content="우리 아이 놀이 성향 1분 무료 체크 · 사전 질문지 · 부모 양육태도 1:1 맞춤 리포트 — 숨결샘 Mind &amp; Move Lab">
 <!-- PWA: 홈 화면에 추가하면 앱처럼 열립니다 -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="숨결샘 상담">
+<meta name="apple-mobile-web-app-title" content="숨결샘 놀이•부모상담">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
@@ -104,7 +104,7 @@
   .btn{
     display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;padding:12px 18px;
     border-radius:16px;border:1px solid transparent;background:var(--sage);color:#fff;
-    font-size:16px;font-weight:700;letter-spacing:-.01em;line-height:1.35;text-align:center;
+    font-size:16px;font-weight:700;letter-spacing:-.01em;line-height:1.35;text-align:center;text-decoration:none;
     transition:transform .08s ease,background .15s ease;
   }
   .btn:active{transform:scale(.985);background:var(--sage-deep)}
@@ -160,6 +160,14 @@
   .result-desc{font-size:15.5px;color:var(--text);line-height:1.72}
   .res-block{margin-top:18px;display:grid;gap:12px}
   .res-block .card + .card{margin-top:0}
+  .result-title{font-size:26px;margin-bottom:2px}
+  .dual-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
+  .dual-card .dk{font-size:12.5px;font-weight:700;color:var(--clay);margin-bottom:4px}
+  .dual-card .dn{font-family:var(--serif);font-size:21px;font-weight:600;line-height:1.4;letter-spacing:-.01em;margin-bottom:4px}
+  .dual-card .ds{font-size:13.5px;color:var(--quiet);line-height:1.6}
+  .combo-card{margin:16px 0 0;background:var(--sage-tint);border-left:3px solid var(--sage);border-radius:0 14px 14px 0;padding:14px 16px}
+  .combo-card .cq{font-family:var(--serif);font-size:16.5px;font-weight:600;line-height:1.62;color:var(--text)}
+  .combo-card .cs{font-size:12.5px;color:var(--quiet);margin-top:6px;font-weight:600;line-height:1.5}
 
   .bar-row{display:grid;grid-template-columns:64px 1fr 36px;gap:10px;align-items:center;font-size:13px;min-height:30px}
   .bar-row .bname{color:var(--quiet);white-space:nowrap}
@@ -322,6 +330,59 @@
   .fb-row{display:grid;gap:8px}
   .fb-row .btn{min-height:48px;font-size:15px}
 
+  /* ── v2: 상담사 잠금 · 설정 · 시트 연동 ── */
+  .c-topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px;min-height:44px}
+  .c-conn{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--quiet);line-height:1.4;min-width:0}
+  .c-conn .dot{width:8px;height:8px;border-radius:50%;flex:none;background:#CFC4B4}
+  .c-conn .dot.ok{background:var(--sage)}
+  .c-conn .dot.demo{background:var(--sand)}
+  .gear{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--sage-deep);display:grid;place-items:center;box-shadow:var(--shadow)}
+  .gear:active{background:var(--sand-tint)}
+  .gear svg{width:21px;height:21px}
+  .gate{padding:24px 0 8px}
+  .gate-icon{width:54px;height:54px;border-radius:50%;background:var(--sage-tint);color:var(--sage);display:grid;place-items:center;margin-bottom:12px}
+  .gate-icon svg{width:26px;height:26px}
+  .gate-title{font-size:26px;margin-bottom:6px}
+  .gate-form{margin-top:16px}
+  .gate-form .field{margin-bottom:14px}
+  .gate input[type=password],.gate input[type=text],.sheet input[type=password],.sheet input[type=text],.lookup-row input{
+    display:block;width:100%;min-height:50px;font:inherit;font-size:16px;line-height:1.5;color:var(--text);background:var(--field);
+    border:1px solid var(--line);border-radius:14px;padding:12px 14px;appearance:none;-webkit-appearance:none;
+  }
+  .gate .btn,.sheet .btn{margin-top:12px}
+  .gate .gate-form .btn{margin-top:4px}
+  .gate-foot{display:flex;justify-content:center;margin-top:8px}
+  .sync-badge{display:inline-block;font-size:12.5px;font-weight:700;border-radius:999px;padding:5px 11px;margin-top:8px;line-height:1.35}
+  .sync-badge.ok{background:var(--sage-tint);color:var(--sage-deep)}
+  .sync-badge.demo{background:var(--sand-tint);color:var(--clay)}
+  .sync-badge.fail{background:#F8E7E2;color:var(--danger)}
+  .code-card{text-align:center;background:var(--sage-tint);border-color:#D9E2D5}
+  .code-card .kicker{margin-bottom:2px;color:var(--sage-deep)}
+  .code-big{font-family:var(--serif);font-size:38px;font-weight:700;letter-spacing:.12em;color:var(--sage-deep);line-height:1.25;font-variant-numeric:tabular-nums}
+  .code-card .fine{text-align:left;color:var(--quiet)}
+  .lookup-card{margin-bottom:12px}
+  .lookup-row{display:grid;grid-template-columns:1fr 84px;gap:8px;align-items:stretch}
+  .lookup-row input{font-variant-numeric:tabular-nums;letter-spacing:.08em}
+  .lookup-row .btn{min-height:50px;font-size:15px;padding:10px 8px;border-radius:14px;margin-top:0}
+  .lookup-res{margin-top:14px}
+  .lk-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:15.5px;padding-top:12px;border-top:1px solid var(--line-soft)}
+  .lk-meta{font-size:12.5px;color:var(--quiet);margin-top:6px}
+  #lookupResult .card-title{margin-bottom:6px}
+  .sheet-back{position:fixed;inset:0;background:rgb(46 39 34 / .38);z-index:70}
+  .sheet{position:fixed;left:0;right:0;bottom:0;z-index:71;max-width:480px;margin:0 auto;background:var(--ground);border-radius:22px 22px 0 0;box-shadow:0 -10px 40px rgb(46 39 34 / .2);max-height:88dvh;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom)}
+  .sheet-handle{width:44px;height:5px;border-radius:999px;background:#D8CEC0;margin:8px auto 2px;flex:none}
+  .sheet-head{display:flex;align-items:center;justify-content:space-between;padding:6px 18px 10px;flex:none}
+  .sheet-x{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:15px;color:var(--quiet);line-height:1}
+  .sheet-body{overflow-y:auto;padding:2px 18px 20px}
+  .set-card{margin-bottom:12px}
+  .set-status{font-size:13.5px;font-weight:600;color:var(--quiet);margin-bottom:10px;display:flex;align-items:center;gap:6px;line-height:1.4}
+  .set-status .dot{width:8px;height:8px;border-radius:50%;background:var(--sand);flex:none}
+  .set-status.ok .dot{background:var(--sage)}
+  .set-btns{display:grid;gap:8px;margin-top:10px}
+  .set-btns .btn{margin-top:0}
+  .sheet-link{display:inline-block;margin-top:12px;min-height:44px;padding:10px 2px;font-size:14px;font-weight:700;color:var(--sage-deep);text-decoration:none}
+  .set-card .err{margin-top:6px;margin-bottom:0}
+
   #toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translate(-50%,12px);max-width:340px;width:max-content;background:#2E2722;color:#FAF7F2;font-size:14px;font-weight:600;line-height:1.45;padding:12px 16px;border-radius:14px;box-shadow:0 10px 30px rgb(0 0 0 / .2);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60;text-align:center}
   #toast.show{opacity:1;transform:translate(-50%,0)}
 
@@ -483,6 +544,12 @@
         <div class="done-mark"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
         <h1 class="display">신청서가 접수되었어요</h1>
         <p class="lede" id="doneWho"></p>
+        <p class="sync-badge" id="doneBadge" hidden></p>
+        <div class="card code-card" id="doneCodeCard" hidden>
+          <p class="kicker">내 접수 조회코드</p>
+          <p class="code-big" id="doneCodeVal"></p>
+          <p class="fine">이 6자리 코드를 ‘내리포트’ 탭의 조회 칸에 넣으면 상담 진행 상태와 피드백을 확인할 수 있어요. 꼭 적어 두세요.</p>
+        </div>
         <div class="card">
           <h2 class="card-title">양육태도 4영역 그래프</h2>
           <div id="doneChart"></div>
@@ -504,6 +571,16 @@
 
     <!-- 내 리포트 -->
     <section id="tab-report" class="tab-panel" aria-label="내 리포트" hidden>
+      <div class="card lookup-card" id="lookupCard">
+        <h2 class="card-title">접수 코드로 진행 상태 조회</h2>
+        <form id="lookupForm" class="lookup-row" novalidate>
+          <label class="sr-only" for="lookupCode">조회코드 6자리</label>
+          <input type="text" id="lookupCode" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" placeholder="6자리 코드">
+          <button type="submit" class="btn" id="lookupBtn">조회</button>
+        </form>
+        <div id="lookupResult" aria-live="polite"></div>
+      </div>
+
       <div id="reportMine" hidden></div>
 
       <article class="report" aria-label="샘플 1:1 맞춤 리포트">
@@ -588,7 +665,9 @@
         </section>
 
         <div class="report-foot">
-          <button type="button" class="btn ghost" id="pdfBtn">PDF 저장 / 공유 (데모)</button>
+          <a class="btn" id="samplePdfBtn" href="./sample-report.pdf" download="숨결샘_1대1_맞춤리포트_샘플.pdf">샘플 리포트 PDF 다운받기</a>
+          <p class="fine" style="text-align:center;margin-top:0">A4 7쪽 · 실제 1:1 맞춤 리포트 지면을 그대로 담은 샘플이에요.</p>
+          <button type="button" class="link" id="printBtn" style="justify-self:center">인쇄 / PDF로 저장</button>
         </div>
       </article>
 
@@ -605,13 +684,23 @@
 
   <!-- 상담사 화면 -->
   <main id="counselorView" hidden>
-    <div id="cList">
+    <div class="c-topbar" id="cTopbar" hidden>
+      <p class="c-conn" id="cConn"></p>
+      <button type="button" class="gear" id="cGear" aria-label="상담사 설정" title="상담사 설정">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.1"/><path d="M19.4 15a1.6 1.6 0 0 0 .32 1.77l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.6 1.6 0 0 0-1.77-.32 1.6 1.6 0 0 0-.97 1.47V21a2 2 0 1 1-4 0v-.09a1.6 1.6 0 0 0-1.05-1.46 1.6 1.6 0 0 0-1.77.32l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.6 1.6 0 0 0 4.6 15a1.6 1.6 0 0 0-1.47-.97H3a2 2 0 1 1 0-4h.09A1.6 1.6 0 0 0 4.55 9a1.6 1.6 0 0 0-.32-1.77l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.6 1.6 0 0 0 8.83 4.7h.08A1.6 1.6 0 0 0 9.88 3.23V3a2 2 0 1 1 4 0v.09a1.6 1.6 0 0 0 .97 1.47 1.6 1.6 0 0 0 1.77-.32l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.6 1.6 0 0 0-.32 1.77v.08a1.6 1.6 0 0 0 1.47.97H21a2 2 0 1 1 0 4h-.09a1.6 1.6 0 0 0-1.46.97Z"/></svg>
+      </button>
+    </div>
+    <div id="cGate" hidden></div>
+    <div id="cList" hidden>
       <div class="page-head">
         <h1 class="display page-title">상담사 대시보드</h1>
         <p class="lede">부모님이 남긴 신청서와 진행 상태를 한곳에서 확인해요.</p>
       </div>
       <div class="stats" id="cStats"></div>
-      <h2 class="h2">신청자 목록</h2>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px">
+        <h2 class="h2" style="margin-bottom:0">신청자 목록</h2>
+        <button type="button" class="link" id="cRefresh" style="padding:2px 6px;min-height:44px">새로고침</button>
+      </div>
       <div id="cApps" class="apps"></div>
     </div>
     <div id="cDetail" hidden></div>
@@ -638,6 +727,39 @@
     </button>
   </div>
 </nav>
+
+<div id="sheetBack" class="sheet-back" hidden></div>
+<section id="cSheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="cSheetTitle" hidden>
+  <div class="sheet-handle" aria-hidden="true"></div>
+  <div class="sheet-head">
+    <h2 id="cSheetTitle" class="h2" style="margin:0">상담사 설정</h2>
+    <button type="button" class="sheet-x" id="cSheetClose" aria-label="닫기">✕</button>
+  </div>
+  <div class="sheet-body">
+    <div class="card set-card">
+      <h3 class="card-title">Google 시트 연동</h3>
+      <p class="set-status" id="setStatus"></p>
+      <label class="flabel" for="setApiUrl">Apps Script 웹앱 URL <span class="sub">/exec 주소</span></label>
+      <input type="text" id="setApiUrl" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="https://script.google.com/macros/s/.../exec">
+      <div class="set-btns">
+        <button type="button" class="btn" id="setApiSave" style="min-height:48px;font-size:15px">연결 확인 후 저장</button>
+        <button type="button" class="btn ghost" id="setApiOff" style="min-height:48px;font-size:15px">연결 해제 (로컬 데모)</button>
+      </div>
+      <p class="fine" id="setApiMsg"></p>
+      <a class="sheet-link" id="setSheetLink" href="#" target="_blank" rel="noopener">Google 시트 바로가기 ↗</a>
+    </div>
+    <div class="card set-card" id="setPwCard">
+      <h3 class="card-title">상담사 비밀번호 변경</h3>
+      <div class="field" style="margin-bottom:12px"><label class="flabel" for="setCurPw">현재 비밀번호</label><input type="password" id="setCurPw" autocomplete="current-password"></div>
+      <div class="field" style="margin-bottom:12px"><label class="flabel" for="setNewPw">새 비밀번호 <span class="sub">4자 이상</span></label><input type="password" id="setNewPw" autocomplete="new-password"></div>
+      <div class="field" style="margin-bottom:12px"><label class="flabel" for="setNewPw2">새 비밀번호 확인</label><input type="password" id="setNewPw2" autocomplete="new-password"></div>
+      <p class="err" id="setPwErr" hidden></p>
+      <button type="button" class="btn" id="setPwSave" style="min-height:48px;font-size:15px">비밀번호 바꾸기</button>
+    </div>
+    <button type="button" class="btn ghost" id="setLogout">잠금 (로그아웃)</button>
+    <p class="fine" id="setLogoutFine">잠그면 비밀번호를 다시 입력해야 상담사 화면이 열려요.</p>
+  </div>
+</section>
 
 <div id="toast" role="status" aria-live="polite"></div>
 
@@ -671,6 +793,69 @@
     });
   }
 
+  /* ── 연동 설정 (Google Sheets + Apps Script) ── */
+  // Apps Script 웹 앱(/exec) 주소. 비우면 '연동 전 데모 모드'(이 기기 localStorage 저장)로 동작해요.
+  // 상담사 설정(⚙)에서 붙여넣은 주소가 있으면 그 값이 이 상수보다 우선해요.
+  var DEFAULT_API_URL = '';
+  // 상담사 설정의 'Google 시트 바로가기' 링크 (본인 전용 시트 — 권한 없는 사람은 열 수 없어요)
+  var DB_SHEET_URL = 'https://docs.google.com/spreadsheets/d/1s9cJMno-lA0WX-7tKw6fazHbNnCn21dYKNQF0j5cn5A/edit';
+
+  function apiUrl(){
+    var raw = null;
+    try { raw = store.getItem('pp_api_url'); } catch(e){}
+    if(raw === '__local__') return '';       // 명시적으로 로컬 데모로 전환한 경우
+    return (raw || DEFAULT_API_URL || '').trim();
+  }
+  function isServer(){ return !!apiUrl(); }
+
+  function apiCallTo(url, action, payload, timeoutMs){
+    if(!url) return Promise.reject(new Error('NO_SERVER'));
+    var body = JSON.stringify(Object.assign({ action: action }, payload || {}));
+    var opts = {
+      method: 'POST', redirect: 'follow', cache: 'no-store',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: body
+    };
+    var timer = null;
+    try {
+      var ctrl = new AbortController();
+      opts.signal = ctrl.signal;
+      timer = setTimeout(function(){ try { ctrl.abort(); } catch(e){} }, timeoutMs || 15000);
+    } catch(e){}
+    return fetch(url, opts).then(function(res){
+      if(timer) clearTimeout(timer);
+      if(!res.ok) throw new Error('HTTP ' + res.status);
+      return res.text();
+    }).then(function(txt){
+      var obj;
+      try { obj = JSON.parse(txt); } catch(e){ throw new Error('BAD_RESPONSE'); }
+      return obj;
+    }, function(err){
+      if(timer) clearTimeout(timer);
+      throw err;
+    });
+  }
+  function apiCall(action, payload, timeoutMs){ return apiCallTo(apiUrl(), action, payload, timeoutMs); }
+
+  /* ── Web Crypto (로컬 데모 모드 비밀번호: 랜덤 솔트 + SHA-256) ── */
+  function sha256Hex(str){
+    if(!(window.crypto && crypto.subtle && window.TextEncoder)) return Promise.reject(new Error('NO_CRYPTO'));
+    var data = new TextEncoder().encode(str);
+    return crypto.subtle.digest('SHA-256', data).then(function(buf){
+      var b = new Uint8Array(buf), out = '';
+      for(var i = 0; i < b.length; i++) out += ('0' + b[i].toString(16)).slice(-2);
+      return out;
+    });
+  }
+  function randHex(n){
+    var a = new Uint8Array(n);
+    if(window.crypto && crypto.getRandomValues) crypto.getRandomValues(a);
+    else for(var i = 0; i < n; i++) a[i] = Math.floor(Math.random() * 256);
+    var out = '';
+    for(var j = 0; j < a.length; j++) out += ('0' + a[j].toString(16)).slice(-2);
+    return out;
+  }
+
   var toastTimer = null;
   function showToast(msg){
     var t = $('#toast');
@@ -681,72 +866,124 @@
   }
 
   /* ── 데이터 ── */
-  var TYPES = {
-    repeat: {
-      name: '반복 탐색형', short: '반복 탐색', line: '같은 놀이도 깊게 파고드는 아이',
-      desc: '아이는 익숙한 놀이를 여러 번 되풀이하며 자기만의 규칙과 순서를 만들어요. 겉보기엔 같은 장면이어도 그 안에서 조금씩 달라지는 것을 스스로 발견하고 있어요. 새로운 것보다 ‘다시 해 보기’에서 힘을 얻는 결이에요.',
-      tipTitle: '3분 다시 쌓기',
-      tip: '블록이나 컵 3~5개를 계단처럼 쌓고, 아이가 무너뜨리면 같은 순서로 다시 쌓아 주세요. “이번엔 몇 개까지 쌓일까?” 한 마디만 건네면 충분해요.'
-    },
-    express: {
-      name: '감정 표현형', short: '감정 표현', line: '이야기와 눈빛으로 마음을 나누는 아이',
-      desc: '아이는 인형과 역할놀이, 이야기 속에서 자기 마음을 풀어내요. 기분이 오르내려도 곁에서 눈을 맞추고 반응해 주면 금방 가라앉거든요. 관계 속에서 안정을 찾는 결이에요.',
-      tipTitle: '3분 인형 목욕 놀이',
-      tip: '인형이 오늘 있었던 일을 말하게 해 보세요. 엄마는 “그랬구나, 기분이 어땠어?”만 되물어 주면 아이가 오늘의 마음을 스스로 꺼내요.'
-    },
-    drive: {
-      name: '주도·승부형', short: '주도·승부', line: '먼저 뛰어들어 해내는 아이',
-      desc: '아이는 몸을 쓰고 겨루는 놀이에서 눈이 반짝여요. 스스로 고르고 밀어붙이는 힘이 커요. 다만 지고 싶지 않은 마음이 앞서면 속도가 빨리 올라가니, ‘졌을 때의 한 박자’를 같이 연습해 주면 좋아요.',
-      tipTitle: '3분 발끝 닿기 놀이',
-      tip: '“하나, 둘, 셋”에 서로 발끝을 살짝 대 보는 놀이예요. 이길 때는 “내가 이겼다!”를 크게, 질 때는 “다음엔 내가!”를 같이 말해 봐요.'
-    },
-    watch: {
-      name: '관찰·신중형', short: '관찰·신중', line: '한참 지켜본 뒤 천천히 다가가는 아이',
-      desc: '아이는 새 장소와 낯선 놀이 앞에서 먼저 눈으로 익혀요. 겁이 많은 게 아니라, 안전을 확인한 뒤 움직이는 방식이에요. 재촉하지 않고 곁에 있어 줄 때 가장 편안해져요.',
-      tipTitle: '3분 상자 속 보물 찾기',
-      tip: '같은 상자에 좋아하는 물건 2개와 새 물건 1개를 넣고, 아이가 먼저 손을 댈 때까지 조용히 기다려 주세요. “이건 뭘까?”는 아이가 물어볼 때 건네요.'
-    }
-  };
-  var TYPE_ORDER = ['repeat','express','drive','watch'];
-
+  /* ── 1분 무료 체크 데이터 ──
+     Mindmove-shop/parent-check.html과 같은 6문항(아이 놀이·행동 신호 3문항 + 나의 양육 반응 3문항),
+     같은 선택지·유형명·설명·오늘의 한 문장을 그대로 씁니다. */
   var CHECK_QS = [
-    { q:'아이가 새 장난감을 받으면 먼저 무엇을 하나요?', opts:[
-      ['하나를 붙잡고 같은 방법으로 여러 번 가지고 논다','repeat'],
-      ['보여 주고 내 표정을 살피며 같이 놀자고 한다','express'],
-      ['먼저 잡고 자기 방식대로 해 보려 한다','drive'],
-      ['한참 지켜보다가 천천히 손을 댄다','watch']
+    { part:'child', q:'Q1. 아이가 가장 자주 보이는 감정 표현은 어떤 모습인가요?', opts:[
+      { t:'크게 울고 소리치며, 감정이 한 번에 올라와요', v:'volcano' },
+      { t:'말없이 얼어붙거나, 뒤로 숨고 조심스레 살펴요', v:'cautious' },
+      { t:'“싫어!” “내가 할래!” 하며 규칙을 시험해 보는 듯해요', v:'tester' }
     ]},
-    { q:'놀이가 뜻대로 안 될 때 아이는 어떻게 하나요?', opts:[
-      ['같은 방법으로 다시 여러 번 해 본다','repeat'],
-      ['서운함을 말이나 울음으로 보이고, 안아 주면 금방 회복한다','express'],
-      ['더 세게, 더 빨리 하며 이기려 한다','drive'],
-      ['멈추고 다른 놀이를 찾거나 곁을 살핀다','watch']
+    { part:'child', q:'Q2. 새 놀이나 처음 해 보는 일 앞에서 아이는요?', opts:[
+      { t:'기대가 커서 빨리 해 보고 싶어 하고, 잘 안 되면 바로 화가 나요', v:'volcano' },
+      { t:'먼저 지켜보고, 틀릴까 봐 쉽게 손을 내밀지 않아요', v:'cautious' },
+      { t:'내 방식대로 해 보겠다고 밀고 나가거나 겨루어요', v:'tester' }
     ]},
-    { q:'아이가 가장 오래 붙잡고 노는 놀이는 무엇인가요?', opts:[
-      ['블록 쌓기, 퍼즐, 자동차 굴리기처럼 반복하는 놀이','repeat'],
-      ['역할놀이, 인형, 이야기 만들기','express'],
-      ['뛰어놀기, 경주, 숨바꼭질','drive'],
-      ['그림 그리기, 관찰하기, 혼자 조용히 놀기','watch']
+    { part:'child', q:'Q3. 아이가 힘들 때 가장 먼저 보이는 신호는요?', opts:[
+      { t:'울음·떼쓰기 — 감정이 몸 밖으로 먼저 나와요', v:'volcano' },
+      { t:'조용해지고 말수가 줄며, 내 옆에 붙어 있어요', v:'cautious' },
+      { t:'이유를 묻고 따지거나, “안 해!” 하고 반대로 해요', v:'tester' }
     ]},
-    { q:'낯선 놀이터나 처음 가는 집에서는요?', opts:[
-      ['익숙한 놀이감이나 하던 놀이를 먼저 찾는다','repeat'],
-      ['내 손을 잡고 표정을 살피며 따라온다','express'],
-      ['먼저 뛰어 들어가 이곳저곳 둘러본다','drive'],
-      ['한참 서서 보고 있다가 천천히 다가간다','watch']
+    { part:'parent', q:'Q4. 아이가 크게 터지거나 떼를 쓸 때, 나는 보통 이렇게 해요.', opts:[
+      { t:'먼저 목소리를 낮추고, 아이가 진정할 때까지 곁에 있어요', v:'calmer' },
+      { t:'“무슨 마음이었어?” 하고 감정을 말로 이어 줘요', v:'partner' },
+      { t:'안 되는 건 안 된다고 분명히 말하고, 미리 정한 기준을 알려 줘요', v:'guide' },
+      { t:'처음엔 참다가, 나도 모르게 목소리가 커지거나 말이 길어져요', v:'tired' }
     ]},
-    { q:'놀이를 끝내고 밥이나 잠으로 넘어갈 때는요?', opts:[
-      ['정해진 순서나 노래가 있으면 잘 넘어간다','repeat'],
-      ['“조금만 더” 하며 마음을 보여 주지만, 예고해 주면 괜찮다','express'],
-      ['끝까지 하겠다고 버티고 밀어붙인다','drive'],
-      ['말없이 손에 든 것을 놓지 않고 기다린다','watch']
+    { part:'parent', q:'Q5. 그런 순간이 반복될 때, 내 마음에 가장 가까운 건요?', opts:[
+      { t:'“일단 상황을 가라앉히자.” 분위기를 먼저 정리해요', v:'calmer' },
+      { t:'“아이 마음을 먼저 읽어 보자.” 궁금함이 먼저 들어요', v:'partner' },
+      { t:'“기준이 흔들리면 안 돼.” 어떻게 일관되게 알려 줄지 생각해요', v:'guide' },
+      { t:'“나는 왜 매일 같은 자리에서 지칠까.” 소진이 먼저 느껴져요', v:'tired' }
     ]},
-    { q:'아이와 놀아 줄 때 아이가 가장 좋아하는 방식은요?', opts:[
-      ['같은 놀이를 여러 번 같이 해 주면 좋아한다','repeat'],
-      ['이야기와 감정에 크게 반응해 주면 눈이 반짝인다','express'],
-      ['겨뤄 주거나 “와, 대단한데!” 반응을 좋아한다','drive'],
-      ['조용히 곁에 있어 주고 기다려 주면 편안해한다','watch']
+    { part:'parent', q:'Q6. 아이와의 하루를 돌아보면, 나는요?', opts:[
+      { t:'아이가 흥분해도 내가 먼저 숨을 고르고 차분한 말로 반응해요', v:'calmer' },
+      { t:'아이가 노는 모습을 옆에서 따라가며 마음을 읽으려 해요', v:'partner' },
+      { t:'규칙·시간·약속을 함께 정하고 지키도록 안내해요', v:'guide' },
+      { t:'해야 할 일(밥·잠·정리)을 재촉하다 하루가 끝나고, 자주 지쳐 있어요', v:'tired' }
     ]}
   ];
+
+  var CHILD_TYPES = {
+    volcano: {
+      name: '감정이 크게 터지는 아이', sum: '감정이 올라오는 속도가 빠르고, 몸 밖으로 먼저 드러나는 편이에요.',
+      read: '떼쓰기는 ‘나쁜 행동’이라기보다, 아직 감정에 이름을 붙이고 속도를 늦추는 방법이 자라는 중이라는 신호예요. 올라오는 감정을 누군가 곁에서 함께 견뎌 주면, 아이는 그 감정을 다루는 법을 배웁니다.',
+      tip: '터지기 직전에 “지금 많이 속상하구나. 여기 있을게.” 한 문장으로 곁을 알려 주세요. 설득은 아이가 진정된 뒤에 해도 늦지 않아요.'
+    },
+    cautious: {
+      name: '조심스레 살피는 아이', sum: '새 상황과 실패 앞에서 한 박자 멈추고 눈치를 보는 편이에요.',
+      read: '위축되어 보이는 행동 뒤에는 “안전한지 확인하고 싶은 마음”이 자주 있어요. 밀어 주기보다 안전하다는 확신을 쌓아 줄 때 아이가 한 발씩 나옵니다.',
+      tip: '바로 도와주기 전에 “먼저 해 볼래? 안 되면 같이 해 보자.”라고 물어 주세요. 작은 성공을 구체적인 말로 짚어 주면 용기가 쌓여요.'
+    },
+    tester: {
+      name: '경계를 시험하는 아이', sum: '규칙과 한계를 밀어 보며 이 관계가 단단한지 확인하는 편이에요.',
+      read: '“안 돼!”를 반복하는 순간은, 아이가 내 힘을 확인하고 규칙이 진짜인지 시험해 보는 시간이에요. 흔들리지 않는 기준과 따뜻한 목소리가 함께 갈 때 아이가 안심합니다.',
+      tip: '안 되는 행동은 분명히, 그러나 짧게 말한 뒤 “다리가 아프겠다. 쿠션에 해 보자.”처럼 대안을 한 가지만 붙여 주세요.'
+    }
+  };
+  var CHILD_ORDER = ['volcano','cautious','tester'];
+
+  var PARENT_TYPES = {
+    calmer: {
+      name: '먼저 진정하는 반응', sum: '상황이 흔들릴 때 내가 먼저 가라앉혀 중심을 잡는 편이에요.',
+      care: '차분함이 아이에게 좋은 안전을 줍니다. 다만 내 감정을 계속 뒤로 미뤄 두고 있지 않은지, 하루 끝에 한 번은 나를 위해 숨을 고르는 시간을 챙겨 주세요.'
+    },
+    partner: {
+      name: '함께 풀어보는 반응', sum: '아이의 마음을 읽고 대화와 놀이로 함께 풀어가길 좋아해요.',
+      care: '아이 마음을 먼저 살피는 눈이 좋습니다. 다만 설명이나 해결을 앞세우기 전에, 아이가 감정을 충분히 흘려보낼 시간을 조금 더 주면 더 깊어집니다.'
+    },
+    guide: {
+      name: '기준을 세워 안내하는 반응', sum: '규칙과 방향을 분명히 알려 주며 일관되게 안내하는 편이에요.',
+      care: '단단한 안내는 아이에게 예측 가능한 하루를 줍니다. “안 돼” 앞에 “그랬구나” 한 마디를 먼저 붙여 주면, 기준은 그대로 두고 마음까지 닿아요.'
+    },
+    tired: {
+      name: '지침이 먼저 오는 반응 · 소진 신호', sum: '해야 할 일과 기준이 먼저 올라오고, 마음이 자주 지쳐 있어요.',
+      care: '지금은 반응을 바꾸기보다 나를 먼저 채워 주는 게 순서예요. 하루 5분의 숨 고르기, 오늘 잘한 것 1가지만 메모하기부터 시작해 보세요.'
+    }
+  };
+  var PARENT_ORDER = ['calmer','partner','guide','tired'];
+
+  var CHECK_COMBO = {
+    'volcano|calmer': '큰 감정 앞에서 먼저 가라앉는 목소리가 아이에게 안전을 알려 줍니다. 지금 이 반응을 이어 가 보세요.',
+    'volcano|partner': '아이의 속도를 함께 느껴 주는 게 강점이에요. 진정된 뒤에 짧은 경계 한 문장을 더해 주면 더 단단해집니다.',
+    'volcano|guide': '기준은 이미 단단해요. “그랬구나” 한 마디로 마음을 먼저 읽어 주면 아이가 말을 듣기 시작합니다.',
+    'volcano|tired': '지금은 참는 것도 일인 시기예요. 터지기 전에 나를 먼저 챙기는 5분을 하루 안에 미리 정해 두세요.',
+    'cautious|calmer': '차분한 곁이 아이에겐 안전한 울타리예요. “해 볼래?” 한 마디로 한 발 나갈 문을 열어 주세요.',
+    'cautious|partner': '조심스러운 아이 마음을 먼저 읽어 주고 있어요. 작은 성공을 구체적으로 말해 주면 더 용기가 납니다.',
+    'cautious|guide': '기준이 있는 안내가 아이에게 예측 가능한 하루를 줍니다. 도전을 기다려 주는 한 박자도 함께 챙겨 주세요.',
+    'cautious|tired': '지친 상태에서는 아이의 조심스러움이 더 걱정돼요. 먼저 나를 채우고, 아이의 작은 시도 한 가지를 골라 칭찬해 보세요.',
+    'tester|calmer': '흔들리지 않는 차분함이 아이의 시험에 가장 좋은 답이 됩니다. 안 되는 건 짧고 분명하게 말해 주세요.',
+    'tester|partner': '마음을 읽으려는 눈이 있어요. 경계는 짧고 분명히, 그리고 대안 한 가지를 함께 주면 좋아요.',
+    'tester|guide': '일관된 기준이 이미 강점이에요. 규칙을 지킬 때의 칭찬을 자주, 구체적으로 얹어 주세요.',
+    'tester|tired': '기준이 흔들릴 만큼 지쳐 있다면, 오늘은 가장 중요한 규칙 하나만 남기고 나머지는 내일로 미뤄도 괜찮아요.'
+  };
+
+  function topCheckKey(vals, order){
+    var c = {};
+    order.forEach(function(k){ c[k] = 0; });
+    vals.forEach(function(v){ if(v in c) c[v] += 1; });
+    var best = order[0];
+    order.forEach(function(k){ if(c[k] > c[best]) best = k; });
+    return { key: best, counts: c };
+  }
+  function checkResultOf(answers){
+    var child = topCheckKey(answers.slice(0, 3), CHILD_ORDER);
+    var parent = topCheckKey(answers.slice(3, 6), PARENT_ORDER);
+    return {
+      v: 2, child: child.key, parent: parent.key,
+      childName: CHILD_TYPES[child.key].name, parentName: PARENT_TYPES[parent.key].name,
+      combo: CHECK_COMBO[child.key + '|' + parent.key] || '',
+      counts: { child: child.counts, parent: parent.counts },
+      ts: Date.now()
+    };
+  }
+  function dualCheckLabel(res){
+    return res.childName + ' / ' + res.parentName;
+  }
+  function validCheck(r){
+    return !!(r && CHILD_TYPES[r.child] && PARENT_TYPES[r.parent] && r.childName && r.parentName);
+  }
 
   var AGES = ['2세','3세','4세','5세','6세','7세 이상'];
   var GENDERS = ['남아','여아','밝히지 않음'];
@@ -884,13 +1121,28 @@
     }).filter(Boolean).sort(function(a, b){ return b.createdAt - a.createdAt; });
   }
   function latestApp(){ var l = storedApps(); return l.length ? l[0] : null; }
-  function statusOf(app){ return store.getItem('pp_status_' + app.id) || app.status || 'received'; }
-  function fbOf(app){ var v = store.getItem('pp_fb_' + app.id); return v == null ? (app.fb || '') : v; }
+  function statusOf(app){
+    if(app.server) return app.status || 'received';
+    return store.getItem('pp_status_' + app.id) || app.status || 'received';
+  }
+  function fbOf(app){
+    if(app.server) return app.fb || '';
+    var v = store.getItem('pp_fb_' + app.id);
+    return v == null ? (app.fb || '') : v;
+  }
   function allApplicants(){
+    if(cState.mode === 'server' && cState.screen === 'list') return cState.apps.slice();
     var stored = storedApps().map(function(a){ a.stored = true; return a; });
     return stored.concat(DEMO);
   }
-  function fmtDate(v){ var d = new Date(v); return (d.getMonth() + 1) + '.' + d.getDate(); }
+  function fmtDate(v){
+    if(typeof v === 'string'){
+      var m = v.match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/);
+      if(m) return parseInt(m[2], 10) + '.' + parseInt(m[3], 10) + ' ' + m[4] + ':' + m[5];
+      return v;
+    }
+    var d = new Date(v); return (d.getMonth() + 1) + '.' + d.getDate();
+  }
 
   /* ── 화면 전환 ── */
   var curTab = 'home';
@@ -926,7 +1178,7 @@
     $('#bottomNav').hidden = isC;
     $('#btnViewParent').setAttribute('aria-selected', String(!isC));
     $('#btnViewCounselor').setAttribute('aria-selected', String(isC));
-    if(isC){ showCounselorList(); }
+    if(isC){ enterCounselor(); }
     else { switchTab(curTab); }
     window.scrollTo(0, 0);
   }
@@ -950,8 +1202,8 @@
     var el = $('#homeMine');
     var parts = [];
     var chk = getCheck();
-    if(chk && TYPES[chk.type]){
-      parts.push('<button type="button" class="mine-row" data-go="check"><span>무료 체크</span><b>' + TYPES[chk.type].name + '</b></button>');
+    if(validCheck(chk)){
+      parts.push('<button type="button" class="mine-row" data-go="check"><span>무료 체크</span><b>' + esc(chk.childName || CHILD_TYPES[chk.child].name) + '</b></button>');
     }
     var app = latestApp();
     if(app){
@@ -961,7 +1213,7 @@
     el.hidden = parts.length === 0;
   }
 
-  /* ── 무료 체크 ── */
+  /* ── 무료 체크 (부모-check.html과 같은 6문항 · 아이 신호 × 양육 반응) ── */
   var checkDraft = { idx:0, answers:[null,null,null,null,null,null], active:false };
 
   function startQuiz(){
@@ -973,7 +1225,7 @@
   function renderCheck(){
     var root = $('#checkRoot');
     var saved = getCheck();
-    if(!checkDraft.active && saved && TYPES[saved.type]){
+    if(!checkDraft.active && validCheck(saved)){
       root.innerHTML = resultHTML(saved);
       var rb = $('#retakeBtn');
       if(rb) rb.addEventListener('click', startQuiz);
@@ -982,15 +1234,18 @@
     var i = checkDraft.idx;
     var q = CHECK_QS[i];
     var chosen = checkDraft.answers[i];
-    var html = '<div class="quiz-head"><span class="quiz-count">' + (i + 1) + ' / 6</span><div class="prog"><i style="width:' + Math.round((i) / 6 * 100) + '%"></i></div></div>';
-    html += '<h1 class="q-title">' + q.q + '</h1>';
-    html += '<p class="q-help">가장 가까운 것 하나를 골라 주세요. 정답은 없어요.</p>';
+    var partLabel = q.part === 'parent' ? '나의 양육 반응' : '아이 놀이·행동 신호';
+    var html = '<div class="quiz-head"><span class="quiz-count">' + (i + 1) + ' / 6</span><div class="prog"><i style="width:' + Math.round((i + 1) / 6 * 100) + '%"></i></div></div>';
+    html += '<p class="kicker" style="margin-top:16px">' + partLabel + '</p>';
+    html += '<h1 class="q-title" style="margin-top:0">' + q.q + '</h1>';
+    html += '<p class="q-help">가장 자주 보이는 모습에 가까운 것을 하나 골라 주세요.</p>';
     html += '<div class="opts">';
     q.opts.forEach(function(o, k){
-      html += '<button type="button" class="opt' + (chosen === k ? ' on' : '') + '" data-k="' + k + '"><span>' + o[0] + '</span><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></button>';
+      html += '<button type="button" class="opt' + (chosen === k ? ' on' : '') + '" data-k="' + k + '"><span>' + o.t + '</span><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></button>';
     });
     html += '</div>';
     html += '<div class="quiz-foot"><button type="button" class="link" id="qBack"' + (i === 0 ? ' disabled' : '') + '>← 이전 질문</button><button type="button" class="link" id="qReset">처음부터</button></div>';
+    html += '<p class="fine">이 체크는 아이를 평가하거나 진단하는 검사가 아니에요. 의학적 진단이나 의료 상담을 대신하지 않아요.</p>';
     root.innerHTML = html;
 
     $$('#checkRoot .opt').forEach(function(b){
@@ -1015,42 +1270,41 @@
         renderCheck();
         window.scrollTo(0, 0);
       } else {
-        var counts = { repeat:0, express:0, drive:0, watch:0 };
-        checkDraft.answers.forEach(function(a, qi){
-          if(a == null) return;
-          var t = CHECK_QS[qi].opts[a][1];
-          counts[t]++;
-        });
-        var best = TYPE_ORDER[0];
-        TYPE_ORDER.forEach(function(t){ if(counts[t] > counts[best]) best = t; });
-        var res = { type:best, counts:counts, ts:Date.now() };
+        var vals = checkDraft.answers.map(function(a, qi){ return a == null ? null : CHECK_QS[qi].opts[a].v; });
+        var res = checkResultOf(vals);
         store.setItem('pp_check', JSON.stringify(res));
         checkDraft.active = false;
         renderCheck();
         window.scrollTo(0, 0);
+        // 서버가 연결돼 있으면 익명 통계 한 줄 전송 (실패해도 화면에는 영향 없음)
+        if(isServer()){
+          apiCall('submit_check', {
+            child: res.child, parent: res.parent,
+            resultType: dualCheckLabel(res), counts: res.counts
+          }).catch(function(){});
+        }
       }
     }, 210);
   }
 
   function resultHTML(res){
-    var t = TYPES[res.type];
+    var c = CHILD_TYPES[res.child], p = PARENT_TYPES[res.parent];
+    var combo = res.combo || CHECK_COMBO[res.child + '|' + res.parent] || '';
     var h = '';
-    h += '<p class="kicker">무료 체크 결과</p>';
-    h += '<h1 class="display result-type">' + t.name + '</h1>';
-    h += '<p class="result-line">' + t.line + '</p>';
-    h += '<p class="result-desc">' + t.desc + '</p>';
+    h += '<p class="kicker">1분 무료 체크 결과</p>';
+    h += '<h1 class="display result-title">우리 아이와 나,<br>지금의 결이에요</h1>';
     h += '<div class="res-block">';
-    h += '<div class="card"><h2 class="card-title">우리 아이의 네 가지 결</h2>';
-    TYPE_ORDER.forEach(function(k){
-      var c = res.counts[k] || 0;
-      var w = Math.round(c / 6 * 100);
-      h += '<div class="bar-row' + (k === res.type ? ' top' : '') + '"><span class="bname">' + TYPES[k].short + '</span><span class="btrack"><i style="width:' + Math.max(w, 6) + '%"></i></span><span class="bval">' + c + '/6</span></div>';
-    });
-    h += '<p class="fine">가장 많은 결이 아이의 기본 놀이 성향이에요. 한 가지로만 나타나지 않는 게 자연스러워요.</p></div>';
-    h += '<div class="card tip-card"><p class="tip-k">오늘 해 볼 3분 놀이</p><h2 class="tip-title">' + t.tipTitle + '</h2><p class="tip-body">' + t.tip + '</p></div>';
+    h += '<div class="dual-card"><p class="dk">아이 놀이·행동 신호</p><h2 class="dn">' + esc(c.name) + '</h2><p class="ds">' + esc(c.sum) + '</p></div>';
+    h += '<div class="dual-card"><p class="dk">나의 양육 반응</p><h2 class="dn">' + esc(p.name) + '</h2><p class="ds">' + esc(p.sum) + '</p></div>';
     h += '</div>';
+    h += '<div class="res-block">';
+    h += '<div class="card tip-card"><p class="tip-k">아이 마음을 읽는 열쇠</p><p class="tip-body">' + esc(c.read) + '</p></div>';
+    h += '<div class="card"><h2 class="card-title">오늘 해 볼 만한 한 가지</h2><p class="tip-body">' + esc(c.tip) + '</p></div>';
+    h += '<div class="card"><h2 class="card-title">나에게 필요한 한 가지</h2><p class="tip-body">' + esc(p.care) + '</p></div>';
+    h += '</div>';
+    h += '<blockquote class="combo-card"><p class="cq">“' + esc(combo) + '”</p><p class="cs">오늘 아이에게 건넬 한 문장 · ' + esc(c.name) + ' × ' + esc(p.name) + '</p></blockquote>';
     h += '<div class="stack"><button type="button" class="btn" data-go="form">사전 질문지·1:1 리포트 이어서 진행하기</button><button type="button" class="btn ghost" id="retakeBtn">다시 체크하기</button></div>';
-    h += '<p class="fine">무료 자가 체크는 의학적 진단이 아니며, 아이의 놀이 결을 이해하기 위한 참고 자료예요.</p>';
+    h += '<p class="fine">무료 자가 체크는 가벼운 자기점검이에요. 의학적 진단이나 의료 상담을 대신하지 않아요.</p>';
     return h;
   }
 
@@ -1147,23 +1401,35 @@
     el.hidden = false;
   }
 
-  function submitForm(){
-    if(form.scores.some(function(s){ return s == null; })) return;
-    var id = 'u' + Date.now();
-    var name = (form.name || '').trim() || '우리 아이';
-    var sums = sumsFromScores(form.scores);
-    var app = {
-      id: id, demo: false, name: name, age: form.age || '나이 미기재', gender: form.gender || '',
-      concerns: Object.keys(form.concerns), memo: (form.memo || '').trim(),
-      playTags: Object.keys(form.playTags), playMemo: (form.playMemo || '').trim(),
-      videoName: form.videoName || '', scores: form.scores.slice(), sums: sums,
-      createdAt: Date.now()
-    };
-    store.setItem('pp_app_' + id, JSON.stringify(app));
-    store.setItem('pp_status_' + id, 'received');
+  function localLookupCode(){
+    var used = {};
+    storedApps().forEach(function(a){ if(a.lookupCode) used[a.lookupCode] = 1; });
+    for(var i = 0; i < 50; i++){
+      var c = String(Math.floor(Math.random() * 900000) + 100000);
+      if(!used[c]) return c;
+    }
+    return String(Math.floor(Math.random() * 900000) + 100000);
+  }
 
+  function setDoneBadge(kind, text){
+    var b = $('#doneBadge');
+    if(!text){ b.hidden = true; b.textContent = ''; return; }
+    b.className = 'sync-badge ' + kind;
+    b.textContent = text;
+    b.hidden = false;
+  }
+
+  function showFormDone(app, badgeKind, badgeText){
+    var sums = app.sums;
     var pa = priorityArea(sums);
-    $('#doneWho').textContent = app.name + (form.age ? ' · ' + form.age : '') + ' 신청이 저장되었어요. 상담사 확인 뒤 리포트가 발급돼요.';
+    $('#doneWho').textContent = app.name + (app.age ? ' · ' + app.age : '') + ' 신청이 접수되었어요. 상담사 확인 뒤 리포트가 발급돼요.';
+    setDoneBadge(badgeKind, badgeText);
+    if(app.lookupCode){
+      $('#doneCodeCard').hidden = false;
+      $('#doneCodeVal').textContent = app.lookupCode;
+    } else {
+      $('#doneCodeCard').hidden = true;
+    }
     $('#doneChart').innerHTML = '<p class="prio">이번 달 먼저 함께 볼 영역 · <b>' + pa.name + '</b></p>' + chartBlock(sums, true);
     $('#doneTimeline').innerHTML = timelineHTML('received');
     $('#formBody').hidden = true;
@@ -1171,7 +1437,62 @@
     $('#latestApp').hidden = true;
     $('#formDone').hidden = false;
     window.scrollTo(0, 0);
-    showToast('신청서가 접수되었어요. 상담사 화면 목록 맨 위에 추가됐어요.');
+  }
+
+  function submitForm(){
+    if(form.scores.some(function(s){ return s == null; })) return;
+    var name = (form.name || '').trim() || '우리 아이';
+    var sums = sumsFromScores(form.scores);
+    var chk = getCheck();
+    var checkType = validCheck(chk) ? dualCheckLabel(chk) : '';
+    var age = form.age || '나이 미기재', gender = form.gender || '';
+    var payload = {
+      childName: name, age: age, gender: gender,
+      concerns: Object.keys(form.concerns), memo: (form.memo || '').trim(),
+      playTags: Object.keys(form.playTags), playMemo: (form.playMemo || '').trim(),
+      videoName: form.videoName || '', scores: sums, checkType: checkType
+    };
+
+    function saveLocal(appId, lookupCode, synced){
+      var id = appId || ('u' + Date.now());
+      var app = {
+        id: id, demo: false, name: name, age: age, gender: gender,
+        concerns: payload.concerns, memo: payload.memo,
+        playTags: payload.playTags, playMemo: payload.playMemo,
+        videoName: payload.videoName, scores: form.scores.slice(), sums: sums,
+        createdAt: Date.now(), lookupCode: lookupCode, synced: !!synced, checkType: checkType
+      };
+      store.setItem('pp_app_' + id, JSON.stringify(app));
+      if(!store.getItem('pp_status_' + id)) store.setItem('pp_status_' + id, 'received');
+      return app;
+    }
+
+    if(isServer()){
+      var btn = $('#s3Submit');
+      var label = btn.textContent;
+      btn.disabled = true; btn.textContent = 'Google 시트로 보내는 중…';
+      apiCall('submit_application', payload).then(function(r){
+        btn.disabled = false; btn.textContent = label;
+        if(r && r.ok && r.appId && r.lookupCode){
+          var app = saveLocal(r.appId, r.lookupCode, true);
+          showFormDone(app, 'ok', 'Google 시트에 저장됐어요 · 조회코드가 발급됐어요');
+          showToast('신청서가 접수되었어요. Google 시트에 저장됐어요.');
+        } else {
+          var app2 = saveLocal(null, localLookupCode(), false);
+          showFormDone(app2, 'fail', '시트 전송 실패 · 이 기기에만 임시 저장됐어요');
+          showToast('시트로 보내지 못해 기기에만 저장했어요.');
+        }
+      }).catch(function(){
+        btn.disabled = false; btn.textContent = label;
+        var app3 = saveLocal(null, localLookupCode(), false);
+        showFormDone(app3, 'fail', '시트 전송 실패 · 이 기기에만 임시 저장됐어요');
+        showToast('시트로 보내지 못해 기기에만 저장했어요.');
+      });
+    } else {
+      var app0 = saveLocal(null, localLookupCode(), false);
+      showFormDone(app0, 'demo', '연동 전 데모 저장 · 이 기기에만 저장됐어요');
+      showToast('신청서가 접수되었어요. 연동 전 데모 저장이에요.');
+    }
   }
 
   function resetForm(){
@@ -1200,8 +1521,76 @@
     if(!app){ el.hidden = true; el.innerHTML = ''; return; }
     var st = statusOf(app);
     el.innerHTML = '<div class="card mini-status"><h2 class="card-title">내 신청 현황 · ' + esc(app.name) + (app.age ? ' (' + esc(app.age) + ')' : '') + '</h2>' + timelineHTML(st) +
+      (app.lookupCode ? '<p class="fine" style="margin-top:4px">조회코드 <b style="letter-spacing:.08em">' + esc(app.lookupCode) + '</b>' + (app.synced ? ' · Google 시트 저장' : ' · 이 기기 저장') + '</p>' : '') +
       '<p class="fine" style="margin-top:4px">' + (st === 'done' ? '리포트가 발급됐어요. 아래 샘플에서 형식을 미리 볼 수 있어요.' : '상담사가 신청서를 확인하고 있어요. 발급되면 이 화면에 표시돼요.') + '</p></div>';
     el.hidden = false;
+  }
+
+  /* ── 접수 코드로 진행 상태 조회 ── */
+  function findLocalByCode(code){
+    var list = storedApps();
+    for(var i = 0; i < list.length; i++){
+      if(String(list[i].lookupCode || '') === code){
+        var a = list[i];
+        return {
+          lookupCode: code, childName: a.name, status: statusOf(a), feedback: fbOf(a),
+          updatedAt: a.updatedAt || '', createdAt: a.createdAt, scores: a.sums || sumsFromScores(a.scores || []), local: true
+        };
+      }
+    }
+    return null;
+  }
+
+  function renderLookupResult(a, src){
+    var res = $('#lookupResult');
+    var st = a.status || 'received';
+    var stLabel = (STATUS_PARENT.filter(function(s){ return s[0] === st; })[0] || ['', '접수 대기'])[1];
+    var h = '<div class="lookup-res">';
+    h += '<div class="lk-head"><b>' + esc(a.childName || a.name || '우리 아이') + '</b><span class="pill ' + st + '">' + stLabel + '</span></div>';
+    h += timelineHTML(st);
+    h += '<p class="lk-meta">조회코드 <b>' + esc(a.lookupCode || '') + '</b>' + (a.updatedAt ? ' · 최근 업데이트 ' + fmtDate(a.updatedAt) : '') + (src === 'local' ? ' · 이 기기 저장 기준' : ' · Google 시트 기준') + '</p>';
+    if(a.feedback){
+      h += '<div class="dblock" style="margin:12px 0 0"><p class="dlabel">상담사 한 줄 피드백</p><div class="dtext">' + esc(a.feedback) + '</div></div>';
+    } else {
+      h += '<p class="fine">아직 상담사 피드백 메모가 없어요.</p>';
+    }
+    var sums = a.scores || a.sums;
+    if(sums && sums.warm != null){
+      h += '<div class="card" style="margin-top:12px"><h3 class="card-title">양육태도 4영역 점수</h3>' + chartBlock(sums, false) + '</div>';
+    }
+    h += '</div>';
+    res.innerHTML = h;
+  }
+
+  function doLookup(code){
+    code = String(code || '').replace(/\D/g, '');
+    var res = $('#lookupResult');
+    if(code.length !== 6){
+      res.innerHTML = '<p class="err">6자리 숫자 조회코드를 입력해 주세요.</p>';
+      return;
+    }
+    res.innerHTML = '<p class="fine">조회하고 있어요…</p>';
+    if(isServer()){
+      apiCall('check_status', { lookupCode: code }).then(function(r){
+        if(r && r.ok && r.found && r.application){
+          renderLookupResult(r.application, 'server');
+        } else if(r && r.ok && !r.found){
+          var local = findLocalByCode(code);
+          if(local) renderLookupResult(local, 'local');
+          else res.innerHTML = '<p class="err">해당 코드의 접수를 찾을 수 없어요. 코드를 다시 확인해 주세요.</p>';
+        } else {
+          res.innerHTML = '<p class="err">' + esc((r && r.message) || '조회하지 못했어요.') + '</p>';
+        }
+      }).catch(function(){
+        var local = findLocalByCode(code);
+        if(local) renderLookupResult(local, 'local');
+        else res.innerHTML = '<p class="err">지금 서버에 연결할 수 없어요. 잠시 뒤 다시 시도해 주세요.</p>';
+      });
+    } else {
+      var local = findLocalByCode(code);
+      if(local) renderLookupResult(local, 'local');
+      else res.innerHTML = '<p class="err">이 기기에 저장된 접수에서 코드를 찾지 못했어요.<br><span class="fine" style="margin:0;color:var(--quiet)">연동 전 데모 모드에서는 이 기기에 저장된 신청만 조회돼요.</span></p>';
+    }
   }
 
   function renderSampleChart(){
@@ -1228,10 +1617,233 @@
 
   /* ── 상담사 화면 ── */
   var curApplicantId = null;
+  var cState = {
+    mode: 'local',        // 'local' | 'server'
+    serverOk: null,
+    hasPassword: false,
+    screen: 'loading',    // 'loading' | 'server-error' | 'setup' | 'lock' | 'list'
+    token: null,
+    expiresAt: null,
+    apps: [],
+    loadedAt: '',
+    loadingList: false,
+    notice: ''
+  };
+
+  function readSession(){
+    try {
+      var t = ss.getItem('pp_c_token'), e = ss.getItem('pp_c_exp');
+      if(t && e && Number(e) > Date.now()) return { token: t, exp: Number(e) };
+    } catch(err){}
+    return null;
+  }
+  function saveSession(token, expiresAt){
+    cState.token = token;
+    cState.expiresAt = expiresAt || null;
+    var exp = expiresAt ? Date.parse(expiresAt) : Date.now() + 12 * 3600 * 1000;
+    if(!exp || isNaN(exp)) exp = Date.now() + 12 * 3600 * 1000;
+    try { ss.setItem('pp_c_token', token); ss.setItem('pp_c_exp', String(exp)); } catch(err){}
+  }
+  function clearSession(){
+    cState.token = null; cState.expiresAt = null;
+    try { ss.removeItem('pp_c_token'); ss.removeItem('pp_c_exp'); } catch(err){}
+  }
+
+  /* 로컬(데모) 모드 비밀번호 — Web Crypto SHA-256 + 랜덤 솔트 */
+  function localHasPassword(){ return !!(store.getItem('pp_lpw_hash') && store.getItem('pp_lpw_salt')); }
+  function localUnlocked(){
+    var v = 0; try { v = Number(ss.getItem('pp_lc_unlocked') || 0); } catch(err){}
+    return v > Date.now();
+  }
+  function localUnlock(){ try { ss.setItem('pp_lc_unlocked', String(Date.now() + 12 * 3600 * 1000)); } catch(err){} }
+  function localLock(){ try { ss.removeItem('pp_lc_unlocked'); } catch(err){} }
+  function localSetPassword(pw){
+    var salt = randHex(16);
+    return sha256Hex(salt + ':' + pw).then(function(hash){
+      store.setItem('pp_lpw_salt', salt); store.setItem('pp_lpw_hash', hash);
+    });
+  }
+  function localCheckPassword(pw){
+    var salt = store.getItem('pp_lpw_salt'), hash = store.getItem('pp_lpw_hash');
+    if(!salt || !hash) return Promise.resolve(false);
+    return sha256Hex(salt + ':' + pw).then(function(h){ return h === hash; }).catch(function(){ return false; });
+  }
+
+  /* 서버(Apps Script) 모드 데이터 */
+  function mapServerApp(a){
+    return {
+      id: a.appId, appId: a.appId, lookupCode: a.lookupCode || '',
+      name: a.childName || '우리 아이', age: a.age || '', gender: a.gender || '',
+      concerns: a.concerns || [], memo: a.memo || '',
+      playTags: a.playTags || [], playMemo: a.playMemo || '', videoName: a.videoName || '',
+      sums: a.scores || { warm:0, limit:0, care:0, burn:0 },
+      checkType: a.checkType || '',
+      status: a.status || 'received', fb: a.feedback || '',
+      createdAt: a.createdAt || '', updatedAt: a.updatedAt || '',
+      server: true
+    };
+  }
+
+  function enterCounselor(){
+    cState.notice = '';
+    if(isServer()){
+      cState.mode = 'server';
+      cState.loadedAt = '';
+      cState.apps = [];
+      var saved = readSession();
+      if(saved){
+        cState.token = saved.token; cState.expiresAt = saved.exp;
+        cState.screen = 'loading'; renderCounselor();
+        apiCall('counselor_session', { token: saved.token }).then(function(r){
+          if(r && r.ok && r.valid){
+            cState.screen = 'list';
+            renderCounselor();
+            loadServerList();
+          } else {
+            clearSession();
+            pingAndGate();
+          }
+        }).catch(function(){
+          cState.screen = 'server-error'; renderCounselor();
+        });
+      } else {
+        pingAndGate();
+      }
+    } else {
+      cState.mode = 'local';
+      cState.screen = 'loading'; renderCounselor();
+      setTimeout(function(){
+        if(localUnlocked()) cState.screen = 'list';
+        else if(localHasPassword()) cState.screen = 'lock';
+        else cState.screen = 'setup';
+        renderCounselor();
+      }, 40);
+    }
+  }
+
+  function pingAndGate(){
+    cState.screen = 'loading'; cState.notice = ''; renderCounselor();
+    apiCall('ping', {}, 12000).then(function(r){
+      if(r && r.ok){
+        cState.serverOk = true;
+        cState.hasPassword = !!r.hasPassword;
+        cState.screen = cState.hasPassword ? 'lock' : 'setup';
+      } else {
+        cState.serverOk = false; cState.screen = 'server-error';
+      }
+      renderCounselor();
+    }).catch(function(){
+      cState.serverOk = false; cState.screen = 'server-error'; renderCounselor();
+    });
+  }
+
+  function cGateHTML(){
+    var scr = cState.screen;
+    if(scr === 'loading'){
+      return '<div class="gate"><div class="card gate-card">' +
+        '<p class="kicker">상담사 화면</p><h1 class="display gate-title">연결 확인 중…</h1>' +
+        '<p class="lede">상담사 화면을 준비하고 있어요.</p></div></div>';
+    }
+    if(scr === 'server-error'){
+      return '<div class="gate"><div class="card gate-card">' +
+        '<div class="gate-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 21 19.5H3z"/><path d="M12 10v4.2"/><path d="M12 17.1v.2"/></svg></div>' +
+        '<p class="kicker">상담사 화면</p><h1 class="display gate-title">서버에 연결할 수 없어요</h1>' +
+        '<p class="lede">Google 시트(Apps Script)에 연결하지 못했어요. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.</p>' +
+        '<div class="stack"><button type="button" class="btn" data-cact="retry">다시 시도</button>' +
+        '<button type="button" class="btn ghost" data-cact="open-settings">연결 설정 열기</button></div></div></div>';
+    }
+    if(scr === 'setup'){
+      return '<div class="gate"><div class="card gate-card">' +
+        '<div class="gate-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></div>' +
+        '<p class="kicker">상담사 전용</p><h1 class="display gate-title">첫 상담사 비밀번호 설정</h1>' +
+        '<p class="lede">상담사 화면을 열 때 쓸 비밀번호를 처음 한 번만 정해 주세요.</p>' +
+        '<form class="gate-form" data-cform="setup" novalidate>' +
+        '<div class="field"><label class="flabel" for="cSetupPw">새 비밀번호 <span class="sub">4자 이상</span></label><input type="password" id="cSetupPw" autocomplete="new-password" placeholder="4자 이상 입력"></div>' +
+        '<div class="field"><label class="flabel" for="cSetupPw2">새 비밀번호 확인</label><input type="password" id="cSetupPw2" autocomplete="new-password" placeholder="한 번 더 입력"></div>' +
+        '<p class="err" id="cSetupErr" hidden></p>' +
+        '<button type="submit" class="btn" id="cSetupBtn">비밀번호 정하고 시작하기</button>' +
+        '</form>' +
+        (cState.mode === 'server'
+          ? '<p class="fine">비밀번호 원문은 저장되지 않고, 랜덤 솔트를 더한 SHA-256 해시로만 Google 시트의 Apps Script에 보관돼요.</p>'
+          : '<p class="fine">연동 전 데모 모드예요. 비밀번호는 이 기기(브라우저)에만 솔트+해시로 저장돼요.</p>') +
+        '</div></div>';
+    }
+    if(scr === 'lock'){
+      return '<div class="gate"><div class="card gate-card">' +
+        '<div class="gate-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.2" r="1.3" fill="currentColor" stroke="none"/></svg></div>' +
+        '<p class="kicker">상담사 전용</p><h1 class="display gate-title">상담사 잠금</h1>' +
+        '<p class="lede">상담사 화면은 비밀번호로 잠겨 있어요. 비밀번호를 입력하면 신청자 목록이 열려요.</p>' +
+        (cState.notice ? '<p class="err" style="color:var(--clay);margin-top:8px">' + esc(cState.notice) + '</p>' : '') +
+        '<form class="gate-form" data-cform="login" novalidate>' +
+        '<div class="field"><label class="flabel" for="cLockPw">상담사 비밀번호</label><input type="password" id="cLockPw" autocomplete="current-password" placeholder="비밀번호 입력"></div>' +
+        '<p class="err" id="cLockErr" hidden></p>' +
+        '<button type="submit" class="btn" id="cLockBtn">열기</button>' +
+        '</form>' +
+        (cState.mode === 'server'
+          ? '<p class="fine">Google 시트 연동 모드 · 세션은 12시간 동안 유지돼요.</p><div class="gate-foot"><button type="button" class="link" data-cact="open-settings">연결 설정</button></div>'
+          : '<p class="fine">연동 전 데모 모드 · 이 기기에만 저장돼 있어요.</p>') +
+        '</div></div>';
+    }
+    return '';
+  }
+
+  function renderConnLine(){
+    var conn = $('#cConn');
+    if(!conn) return;
+    if(cState.mode === 'server'){
+      conn.innerHTML = '<span class="dot ok"></span>Google 시트 연동 중' + (cState.loadedAt ? ' · ' + esc(cState.loadedAt) + ' 불러옴' : '');
+    } else {
+      conn.innerHTML = '<span class="dot demo"></span>연동 전 데모 모드 · 이 기기에만 저장';
+    }
+  }
+
+  function renderCounselor(){
+    var gate = $('#cGate'), listEl = $('#cList'), detail = $('#cDetail'), top = $('#cTopbar');
+    detail.hidden = true; detail.innerHTML = '';
+    curApplicantId = null;
+    if(cState.screen === 'list'){
+      gate.hidden = true; gate.innerHTML = '';
+      listEl.hidden = false; top.hidden = false;
+      renderConnLine();
+      renderCounselorList();
+      return;
+    }
+    listEl.hidden = true; top.hidden = true;
+    gate.hidden = false;
+    gate.innerHTML = cGateHTML();
+  }
+
+  function loadServerList(){
+    if(cState.mode !== 'server' || !cState.token) return;
+    cState.loadingList = true;
+    renderCounselorList();
+    apiCall('counselor_list', { token: cState.token }).then(function(r){
+      cState.loadingList = false;
+      if(r && r.ok){
+        cState.apps = (r.applications || []).map(mapServerApp);
+        cState.loadedAt = String(r.serverTime || '').slice(11, 16);
+        renderConnLine();
+        if(curApplicantId) openApplicant(curApplicantId);
+        else renderCounselorList();
+      } else if(r && r.code === 'UNAUTHORIZED'){
+        clearSession();
+        cState.notice = '세션이 만료됐어요. 비밀번호를 다시 입력해 주세요.';
+        cState.screen = 'lock'; renderCounselor();
+      } else {
+        showToast((r && r.message) || '목록을 불러오지 못했어요.');
+        renderCounselorList();
+      }
+    }).catch(function(){
+      cState.loadingList = false;
+      showToast('Google 시트에 연결하지 못했어요.');
+      renderCounselorList();
+    });
+  }
 
   function showCounselorList(){
     curApplicantId = null;
     $('#cDetail').hidden = true;
+    $('#cDetail').innerHTML = '';
     $('#cList').hidden = false;
     renderCounselorList();
   }
@@ -1245,17 +1857,32 @@
       '<div class="stat"><b>' + cnt.analyzing + '</b><span>분석 중</span></div>' +
       '<div class="stat"><b>' + cnt.done + '</b><span>발송 완료</span></div>';
 
-    $('#cApps').innerHTML = all.map(function(a){
+    var appsEl = $('#cApps');
+    if(cState.mode === 'server' && cState.loadingList && !all.length){
+      appsEl.innerHTML = '<p class="fine" style="text-align:center;padding:14px 0">Google 시트에서 신청 내역을 불러오고 있어요…</p>';
+      return;
+    }
+    if(!all.length){
+      appsEl.innerHTML = '<div class="card" style="text-align:center"><p class="lede">아직 접수된 신청이 없어요.<br>부모님이 신청서를 제출하면 여기에 바로 나와요.</p></div>';
+      return;
+    }
+    appsEl.innerHTML = all.map(function(a){
       var st = statusOf(a);
       var tags = (a.concerns || []).slice(0, 3).join(' · ') || '고민 메모 없음';
       var meta = [];
-      if(a.stored) meta.push('방금 접수');
-      if(a.note) meta.push(a.note);
-      meta.push(fmtDate(a.createdAt) + ' 접수');
+      if(a.server){
+        meta.push(fmtDate(a.createdAt) + ' 접수');
+      } else {
+        if(a.stored) meta.push('방금 접수');
+        if(a.note) meta.push(esc(a.note));
+        meta.push(fmtDate(a.createdAt) + ' 접수');
+      }
+      if(a.lookupCode) meta.push('코드 ' + esc(a.lookupCode));
+      if(a.checkType) meta.push(esc(a.checkType));
       return '<button type="button" class="applicant" data-id="' + esc(a.id) + '">' +
         '<div class="ap-top"><span class="ap-name">' + esc(a.name) + '<span class="ap-age">' + esc(a.age) + (a.gender ? ' · ' + esc(a.gender) : '') + '</span></span><span class="pill ' + st + '">' + STAT_LABEL[st] + '</span></div>' +
         '<p class="ap-tags">' + esc(tags) + '</p>' +
-        '<p class="ap-meta">' + esc(meta.join(' · ')) + '</p>' +
+        '<p class="ap-meta">' + meta.join(' · ') + '</p>' +
       '</button>';
     }).join('');
   }
@@ -1275,10 +1902,16 @@
     var fb = fbDraft != null ? fbDraft : fbOf(app);
     var pa = priorityArea(sums);
 
+    var src = app.server ? 'Google 시트 저장' : (app.stored ? '방금 접수 · 이 기기 저장' : '데모 신청');
+    var dmeta = [src, fmtDate(app.createdAt) + ' 접수', '접수ID ' + esc(app.id)];
+    if(app.lookupCode) dmeta.push('조회코드 ' + esc(app.lookupCode));
+    if(app.checkType) dmeta.push('무료체크 ' + esc(app.checkType));
+    if(app.updatedAt) dmeta.push('업데이트 ' + fmtDate(app.updatedAt));
+
     var html = '';
     html += '<button type="button" class="dback" id="dBack">← 신청자 목록</button>';
     html += '<div class="dhead"><h1 class="display">' + esc(app.name) + ' <span style="font-size:15px;font-family:var(--sans);font-weight:600;color:var(--quiet)">' + esc(app.age) + (app.gender ? ' · ' + esc(app.gender) : '') + '</span></h1><span class="pill ' + st + '">' + STAT_LABEL[st] + '</span></div>';
-    html += '<p class="dmeta">' + (app.stored ? '방금 접수 · ' : '데모 신청 · ') + fmtDate(app.createdAt) + ' 접수 · 신청 번호 ' + esc(app.id) + '</p>';
+    html += '<p class="dmeta">' + dmeta.join(' · ') + '</p>';
 
     html += '<div class="dblock"><p class="dlabel">양육태도 4영역</p><div class="card"><p class="prio">이번 달 먼저 함께 볼 영역 · <b>' + pa.name + '</b></p>' + chartBlock(sums, false) + '</div></div>';
 
@@ -1294,7 +1927,7 @@
       '</div></div>';
 
     html += '<div class="dblock"><p class="dlabel">한 줄 피드백 메모</p><div class="fb-row">' +
-      '<textarea class="memo-input" id="fbInput" rows="3" placeholder="리포트에 담을 한 줄 피드백을 적어 두세요 (시연용)">' + esc(fb) + '</textarea>' +
+      '<textarea class="memo-input" id="fbInput" rows="3" placeholder="리포트에 담을 한 줄 피드백을 적어 두세요">' + esc(fb) + '</textarea>' +
       '<button type="button" class="btn" id="fbSave">메모 저장</button></div></div>';
 
     $('#cDetail').innerHTML = html;
@@ -1303,12 +1936,220 @@
     window.scrollTo(0, 0);
   }
 
+  function updateServerApp(id, changes, okMsg, fbDraft){
+    var payload = Object.assign({ token: cState.token, appId: id }, changes);
+    apiCall('counselor_update', payload).then(function(r){
+      if(r && r.ok && r.application){
+        var mapped = mapServerApp(r.application);
+        for(var i = 0; i < cState.apps.length; i++){ if(cState.apps[i].id === id){ cState.apps[i] = mapped; break; } }
+        if(curApplicantId === id) openApplicant(id, fbDraft);
+        if(okMsg) showToast(okMsg);
+      } else if(r && r.code === 'UNAUTHORIZED'){
+        clearSession();
+        cState.notice = '세션이 만료됐어요. 비밀번호를 다시 입력해 주세요.';
+        cState.screen = 'lock'; renderCounselor();
+      } else {
+        showToast((r && r.message) || '저장하지 못했어요.');
+      }
+    }).catch(function(){
+      showToast('Google 시트에 저장하지 못했어요. 연결을 확인해 주세요.');
+    });
+  }
+
+  function handleGateSubmit(formEl){
+    var kind = formEl.getAttribute('data-cform');
+    if(kind === 'setup'){
+      var pw = $('#cSetupPw').value, pw2 = $('#cSetupPw2').value;
+      var errEl = $('#cSetupErr'), btn = $('#cSetupBtn');
+      var showErr = function(m){ errEl.textContent = m; errEl.hidden = false; };
+      errEl.hidden = true;
+      if(pw.length < 4){ showErr('비밀번호는 4자 이상으로 정해 주세요.'); return; }
+      if(pw.length > 64){ showErr('비밀번호는 64자 이하로 정해 주세요.'); return; }
+      if(pw.trim().length === 0){ showErr('공백만으로는 정할 수 없어요.'); return; }
+      if(pw !== pw2){ showErr('비밀번호 확인이 서로 달라요.'); return; }
+      btn.disabled = true; btn.textContent = '설정 중…';
+      var done = function(){ btn.disabled = false; btn.textContent = '비밀번호 정하고 시작하기'; };
+      if(cState.mode === 'server'){
+        apiCall('setup_password', { password: pw, passwordConfirm: pw2 }).then(function(r){
+          done();
+          if(r && r.ok && r.token){
+            saveSession(r.token, r.expiresAt);
+            cState.screen = 'list'; renderCounselor(); loadServerList();
+            showToast('상담사 비밀번호를 설정했어요.');
+          } else if(r && r.code === 'ALREADY_SET'){
+            cState.hasPassword = true; cState.screen = 'lock'; renderCounselor();
+            showToast('이미 비밀번호가 설정되어 있어요. 로그인해 주세요.');
+          } else {
+            showErr((r && r.message) || '비밀번호를 설정하지 못했어요.');
+          }
+        }).catch(function(){ done(); showErr('서버에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.'); });
+      } else {
+        localSetPassword(pw).then(function(){
+          done(); localUnlock();
+          cState.screen = 'list'; renderCounselor();
+          showToast('상담사 비밀번호를 설정했어요.');
+        }).catch(function(){ done(); showErr('이 브라우저에서는 비밀번호를 저장할 수 없어요.'); });
+      }
+      return;
+    }
+    if(kind === 'login'){
+      var p = $('#cLockPw').value;
+      var le = $('#cLockErr'), b = $('#cLockBtn');
+      var showErrL = function(m){ le.textContent = m; le.hidden = false; };
+      le.hidden = true;
+      if(!p){ showErrL('비밀번호를 입력해 주세요.'); return; }
+      b.disabled = true; b.textContent = '확인 중…';
+      var resetB = function(){ b.disabled = false; b.textContent = '열기'; };
+      if(cState.mode === 'server'){
+        apiCall('counselor_login', { password: p }).then(function(r){
+          resetB();
+          if(r && r.ok && r.token){
+            saveSession(r.token, r.expiresAt);
+            cState.screen = 'list'; renderCounselor(); loadServerList();
+          } else if(r && r.code === 'NO_PASSWORD'){
+            cState.hasPassword = false; cState.screen = 'setup'; renderCounselor();
+          } else {
+            showErrL((r && r.message) || '비밀번호가 올바르지 않아요.');
+            $('#cLockPw').value = ''; $('#cLockPw').focus();
+          }
+        }).catch(function(){ resetB(); showErrL('서버에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.'); });
+      } else {
+        localCheckPassword(p).then(function(ok){
+          resetB();
+          if(ok){ localUnlock(); cState.screen = 'list'; renderCounselor(); }
+          else { showErrL('비밀번호가 올바르지 않아요.'); $('#cLockPw').value = ''; $('#cLockPw').focus(); }
+        });
+      }
+    }
+  }
+
+  /* ── 상담사 설정 시트 ── */
+  function openSettings(){
+    var st = $('#setStatus');
+    if(cState.mode === 'server'){
+      st.className = 'set-status ok';
+      st.innerHTML = '<span class="dot"></span>Google 시트 실시간 연동 중' + (cState.loadedAt ? ' · ' + esc(cState.loadedAt) + ' 불러옴' : '');
+    } else {
+      st.className = 'set-status';
+      st.innerHTML = '<span class="dot"></span>연동 전 데모 모드 · 이 기기에만 저장';
+    }
+    var raw = store.getItem('pp_api_url');
+    $('#setApiUrl').value = (raw && raw !== '__local__') ? raw : ((!raw && DEFAULT_API_URL) ? DEFAULT_API_URL : '');
+    var msg = $('#setApiMsg'); msg.textContent = ''; msg.style.color = 'var(--quiet)';
+    $('#setPwErr').hidden = true;
+    $('#setCurPw').value = ''; $('#setNewPw').value = ''; $('#setNewPw2').value = '';
+    $('#setSheetLink').href = DB_SHEET_URL;
+    var unlocked = cState.screen === 'list';
+    $('#setPwCard').hidden = !unlocked;
+    $('#setLogout').hidden = !unlocked;
+    $('#setLogoutFine').hidden = !unlocked;
+    $('#sheetBack').hidden = false; $('#cSheet').hidden = false;
+  }
+  function closeSettings(){
+    $('#sheetBack').hidden = true; $('#cSheet').hidden = true;
+  }
+
+  function saveApiUrl(){
+    var url = ($('#setApiUrl').value || '').trim();
+    var msg = $('#setApiMsg');
+    if(!/^https:\/\//i.test(url)){
+      msg.style.color = 'var(--danger)';
+      msg.textContent = 'https://로 시작하는 Apps Script 웹앱 주소(/exec)를 넣어 주세요.';
+      return;
+    }
+    msg.style.color = 'var(--quiet)'; msg.textContent = '연결을 확인하고 있어요…';
+    var btn = $('#setApiSave'); btn.disabled = true;
+    apiCallTo(url, 'ping', {}, 15000).then(function(r){
+      btn.disabled = false;
+      if(r && r.ok){
+        store.setItem('pp_api_url', url);
+        clearSession(); localLock();
+        closeSettings();
+        showToast('Google 시트에 연결했어요.');
+        enterCounselor();
+      } else {
+        msg.style.color = 'var(--danger)';
+        msg.textContent = '응답을 받지 못했어요. 주소와 배포 설정(웹 앱 · 모든 사용자)을 확인해 주세요.';
+      }
+    }).catch(function(){
+      btn.disabled = false;
+      msg.style.color = 'var(--danger)';
+      msg.textContent = '연결하지 못했어요. 주소와 배포 설정(웹 앱 · 모든 사용자)을 확인해 주세요.';
+    });
+  }
+
+  function useLocalMode(){
+    store.setItem('pp_api_url', '__local__');
+    clearSession(); closeSettings();
+    showToast('로컬 데모 모드로 전환했어요.');
+    enterCounselor();
+  }
+
+  function changePassword(){
+    var cur = $('#setCurPw').value, nw = $('#setNewPw').value, nw2 = $('#setNewPw2').value;
+    var err = $('#setPwErr'), btn = $('#setPwSave');
+    var showErr = function(m){ err.textContent = m; err.hidden = false; };
+    err.hidden = true;
+    if(!cur){ showErr('현재 비밀번호를 입력해 주세요.'); return; }
+    if(nw.length < 4){ showErr('새 비밀번호는 4자 이상으로 정해 주세요.'); return; }
+    if(nw.length > 64){ showErr('새 비밀번호는 64자 이하로 정해 주세요.'); return; }
+    if(nw !== nw2){ showErr('새 비밀번호 확인이 서로 달라요.'); return; }
+    if(nw === cur){ showErr('지금과 다른 비밀번호로 정해 주세요.'); return; }
+    btn.disabled = true; btn.textContent = '바꾸는 중…';
+    var done = function(){ btn.disabled = false; btn.textContent = '비밀번호 바꾸기'; };
+    if(cState.mode === 'server'){
+      apiCall('counselor_change_password', { token: cState.token, currentPassword: cur, newPassword: nw, newPasswordConfirm: nw2 }).then(function(r){
+        done();
+        if(r && r.ok && r.token){
+          saveSession(r.token, r.expiresAt);
+          $('#setCurPw').value = ''; $('#setNewPw').value = ''; $('#setNewPw2').value = '';
+          closeSettings();
+          showToast('상담사 비밀번호를 바꿨어요.');
+        } else if(r && r.code === 'UNAUTHORIZED'){
+          clearSession(); closeSettings();
+          cState.notice = '세션이 만료됐어요. 비밀번호를 다시 입력해 주세요.';
+          cState.screen = 'lock'; renderCounselor();
+        } else {
+          showErr((r && r.message) || '비밀번호를 바꾸지 못했어요.');
+        }
+      }).catch(function(){ done(); showErr('서버에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.'); });
+    } else {
+      localCheckPassword(cur).then(function(ok){
+        if(!ok){ done(); showErr('현재 비밀번호가 올바르지 않아요.'); return; }
+        return localSetPassword(nw).then(function(){
+          done();
+          $('#setCurPw').value = ''; $('#setNewPw').value = ''; $('#setNewPw2').value = '';
+          closeSettings();
+          showToast('상담사 비밀번호를 바꿨어요.');
+        });
+      }).catch(function(){ done(); showErr('비밀번호를 바꾸지 못했어요.'); });
+    }
+  }
+
+  function counselorLogout(){
+    var tok = cState.token;
+    if(cState.mode === 'server' && tok) apiCall('counselor_logout', { token: tok }).catch(function(){});
+    clearSession(); localLock();
+    closeSettings();
+    cState.notice = '';
+    cState.screen = (cState.mode === 'server' || localHasPassword()) ? 'lock' : 'setup';
+    renderCounselor();
+    showToast('잠갔어요. 비밀번호를 다시 입력하면 열려요.');
+  }
+
   /* ── 이벤트 연결 ── */
   document.addEventListener('click', function(e){
     var go = e.target.closest('[data-go]');
     if(go){ handleGo(go.getAttribute('data-go')); return; }
     var tab = e.target.closest('#bottomNav button[data-tab]');
     if(tab){ switchTab(tab.getAttribute('data-tab')); return; }
+    var cact = e.target.closest('[data-cact]');
+    if(cact){
+      var act = cact.getAttribute('data-cact');
+      if(act === 'retry'){ pingAndGate(); return; }
+      if(act === 'open-settings'){ openSettings(); return; }
+      return;
+    }
     var ap = e.target.closest('#cApps .applicant');
     if(ap){ openApplicant(ap.getAttribute('data-id')); return; }
     if(e.target.closest('#dBack')){ showCounselorList(); return; }
@@ -1316,15 +2157,23 @@
     if(stBtn && curApplicantId){
       var draft = $('#fbInput') ? $('#fbInput').value : '';
       var newSt = stBtn.getAttribute('data-st');
-      store.setItem('pp_status_' + curApplicantId, newSt);
-      openApplicant(curApplicantId, draft);
-      showToast('상태를 ‘' + stBtn.textContent + '’로 바꿨어요.');
+      if(cState.mode === 'server' && cState.screen === 'list'){
+        updateServerApp(curApplicantId, { status: newSt }, '상태를 ‘' + stBtn.textContent + '’로 바꿨어요.', draft);
+      } else {
+        store.setItem('pp_status_' + curApplicantId, newSt);
+        openApplicant(curApplicantId, draft);
+        showToast('상태를 ‘' + stBtn.textContent + '’로 바꿨어요.');
+      }
       return;
     }
     if(e.target.closest('#fbSave') && curApplicantId){
       var v = $('#fbInput').value.trim();
-      store.setItem('pp_fb_' + curApplicantId, v);
-      showToast(v ? '피드백 메모를 저장했어요.' : '피드백 메모를 비웠어요.');
+      if(cState.mode === 'server' && cState.screen === 'list'){
+        updateServerApp(curApplicantId, { feedback: v }, v ? '피드백 메모를 저장했어요.' : '피드백 메모를 비웠어요.');
+      } else {
+        store.setItem('pp_fb_' + curApplicantId, v);
+        showToast(v ? '피드백 메모를 저장했어요.' : '피드백 메모를 비웠어요.');
+      }
       return;
     }
     var m = e.target.closest('#missionList .mission');
@@ -1336,6 +2185,26 @@
       return;
     }
   });
+
+  document.addEventListener('submit', function(e){
+    var lf = e.target.closest('form#lookupForm');
+    if(lf){ e.preventDefault(); doLookup($('#lookupCode').value); return; }
+    var f = e.target.closest('form[data-cform]');
+    if(f){ e.preventDefault(); handleGateSubmit(f); }
+  });
+
+  $('#cGear').addEventListener('click', openSettings);
+  $('#cSheetClose').addEventListener('click', closeSettings);
+  $('#sheetBack').addEventListener('click', closeSettings);
+  $('#setApiSave').addEventListener('click', saveApiUrl);
+  $('#setApiOff').addEventListener('click', useLocalMode);
+  $('#setPwSave').addEventListener('click', changePassword);
+  $('#setLogout').addEventListener('click', counselorLogout);
+  $('#cRefresh').addEventListener('click', function(){
+    if(cState.mode === 'server' && cState.screen === 'list') loadServerList();
+    else renderCounselorList();
+  });
+  $('#lookupCode').addEventListener('input', function(){ this.value = this.value.replace(/\D/g, '').slice(0, 6); });
 
   $('#btnViewParent').addEventListener('click', function(){ if(curView !== 'parent') setView('parent'); });
   $('#btnViewCounselor').addEventListener('click', function(){ if(curView !== 'counselor') setView('counselor'); });
@@ -1374,8 +2243,8 @@
   $('#s3Submit').addEventListener('click', submitForm);
   $('#doneToReport').addEventListener('click', function(){ switchTab('report'); });
   $('#newApp').addEventListener('click', resetForm);
-  $('#pdfBtn').addEventListener('click', function(){
-    showToast('데모 화면이에요. 실서비스에서는 리포트를 PDF로 저장하거나 공유할 수 있어요.');
+  $('#printBtn').addEventListener('click', function(){
+    try { window.print(); } catch(e){ showToast('이 브라우저에서는 인쇄를 열 수 없어요.'); }
   });
 
   /* ── 시작 ── */
